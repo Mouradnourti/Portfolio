@@ -1,0 +1,10 @@
+# Local backups of earlier versions
+_original-backup/
+
+# Local tooling
+.claude/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,13 +1,496 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-page="home">
 <head>
   <meta charset="UTF-8">
-  <title>Portfolio</title>
-  <meta http-equiv="refresh" content="0; url=portfolio.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mourad Nourti — Web & Software Developer</title>
+  <meta name="description" content="I design and build websites, web applications, online stores and management software for small businesses. Clean interfaces, solid data, clear communication.">
+  <meta name="author" content="Mourad Nourti">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mourad Nourti — Web & Software Developer">
+  <meta property="og:description" content="I design and build websites, web applications, online stores and management software for small businesses. Clean interfaces, solid data, clear communication.">
+  <meta property="og:image" content="assets/img/mourad-nourti.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>
+    (function(){var d=document.documentElement;d.classList.add("js");
+    try{if(sessionStorage.getItem("mn-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pt");
+    else if(d.getAttribute("data-page")==="home"&&!sessionStorage.getItem("mn-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("loading");}catch(e){}
+    setTimeout(function(){d.classList.remove("loading","pt");d.classList.add("ready")},4000);})();
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Mourad Nourti","jobTitle":"Web & software developer","email":"mailto:mouradnourti13@gmail.com","image":"assets/img/mourad-nourti.jpg","sameAs":["https://www.linkedin.com/in/mourad-nourti-106b57246/","https://github.com/Mouradnourti","https://www.instagram.com/morad_norti/","https://x.com/mourad_nourti"],"knowsAbout":["PHP","MySQL","JavaScript","Java","VB.NET","Web applications","E-commerce"]}
+  </script>
 </head>
 <body>
-  <script>
-    window.location.href = "portfolio.html";
-  </script>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+</svg>
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="brand" href="#top" aria-label="Mourad Nourti — home">
+      <span class="brand__mark">m</span>
+      <span class="brand__name">Mourad Nourti</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--primary btn--sm" href="#contact" data-magnetic="0.25">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon icon--stroke icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--stroke icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#work" style="--mi:0">Work<span>01</span></a></li>
+      <li><a href="#services" style="--mi:1">Services<span>02</span></a></li>
+      <li><a href="#process" style="--mi:2">Process<span>03</span></a></li>
+      <li><a href="#about" style="--mi:3">About<span>04</span></a></li>
+      <li><a href="#faq" style="--mi:4">FAQ<span>05</span></a></li>
+      <li><a href="#contact" style="--mi:5">Contact<span>06</span></a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--primary" href="#contact">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid"></div>
+      <div class="hero__glow"></div>
+      <div class="hero__glow hero__glow--2"></div>
+    </div>
+    <div class="container">
+      <div class="hero__top hero__fade">
+        <p class="status"><span class="status__dot" aria-hidden="true"></span> Available for new projects</p>
+        <p class="hero__role">Mourad Nourti — Web &amp; software developer</p>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span class="line__in" style="--li:0">Websites <span class="pill-photo"><img src="assets/img/mourad-nourti.jpg" alt="" width="1000" height="1250" fetchpriority="high"></span> &amp;</span></span>
+        <span class="line"><span class="line__in" style="--li:1">business software</span></span>
+        <span class="line"><span class="line__in" style="--li:2">that <span class="rotator" aria-hidden="true"><span class="rotator__word serif">clients love.</span><span class="rotator__word serif">save time.</span><span class="rotator__word serif">sell more.</span><span class="rotator__word serif">just work.</span></span><span class="sr-only">clients love.</span></span></span>
+      </h1>
+
+      <div class="hero__bottom hero__fade">
+        <p class="lead">I'm Mourad Nourti. I help small businesses replace spreadsheets and outdated tools with clean web platforms, online stores and management applications — designed carefully, built on solid data.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact" data-magnetic="0.3">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <a class="btn btn--ghost" href="#work" data-magnetic="0.3">See the work</a>
+        </div>
+        <a class="scroll-cue" href="#work"><i></i>Scroll</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee " aria-hidden="true">
+    <div class="marquee__track"><div class="marquee__group"><span class="marquee__item">Web applications</span><span class="marquee__star">✦</span><span class="marquee__item is-outline">Dashboards</span><span class="marquee__star">✦</span><span class="marquee__item">Online stores</span><span class="marquee__star">✦</span><span class="marquee__item is-outline">Business websites</span><span class="marquee__star">✦</span><span class="marquee__item">Desktop software</span><span class="marquee__star">✦</span><span class="marquee__item is-outline">Brand design</span><span class="marquee__star">✦</span></div><div class="marquee__group"><span class="marquee__item">Web applications</span><span class="marquee__star">✦</span><span class="marquee__item is-outline">Dashboards</span><span class="marquee__star">✦</span><span class="marquee__item">Online stores</span><span class="marquee__star">✦</span><span class="marquee__item is-outline">Business websites</span><span class="marquee__star">✦</span><span class="marquee__item">Desktop software</span><span class="marquee__star">✦</span><span class="marquee__item is-outline">Brand design</span><span class="marquee__star">✦</span></div></div>
+  </div>
+
+  <!-- ============ STATS ============ -->
+  <div class="container" id="numbers">
+    <div class="stats">
+      <div class="stat reveal"><span class="stat__num"><span data-count="6">6</span></span><span class="stat__label">In-depth case studies</span></div>
+      <div class="stat reveal" style="--d:.08s"><span class="stat__num"><span data-count="35">35</span><sup>+</sup></span><span class="stat__label">Screens designed &amp; built</span></div>
+      <div class="stat reveal" style="--d:.16s"><span class="stat__num"><span data-count="15">15</span><sup>+</sup></span><span class="stat__label">Languages &amp; tools</span></div>
+      <div class="stat reveal" style="--d:.24s"><span class="stat__num"><span data-count="5">5</span></span><span class="stat__label">Industries served</span></div>
+    </div>
+  </div>
+
+  <!-- ============ WORK ============ -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow reveal">Selected work</span>
+        <h2 class="h2 split">Tools built for <span class="serif accent">real businesses</span></h2>
+        <p class="reveal">Management platforms, desktop software, an online store and brand design. Open any project for the full case study.</p>
+      </div>
+      <div class="stack">
+        <article class="scard" style="--i:0;--tint:#5b8cff" data-cursor="View">
+          <div class="scard__info">
+            <div class="scard__top"><span class="scard__kind">Web application</span><span>PHP · MySQL</span></div>
+            <h3 class="scard__title"><a class="scard__link" href="projects/opticloud.html">Opti Cloud</a></h3>
+            <p class="scard__text">A management platform for opticians that brings suppliers, frames, brands, lenses, contact lenses and categories into one fast, searchable dashboard.</p>
+            <div class="scard__foot">
+              <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">CRUD</span></div>
+              <span class="link-arrow">View case study <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </div>
+            <span class="scard__num" aria-hidden="true">01</span>
+          </div>
+          <div class="scard__media">
+            <div class="frame ">
+            <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · dashboard</span></div>
+            <img src="assets/img/opticloud-dashboard.jpg" alt="Opti Cloud — Back-office platform for optical stores" loading="lazy" decoding="async">
+          </div>
+          </div>
+        </article>
+        <article class="scard" style="--i:1;--tint:#ff5a4e" data-cursor="View">
+          <div class="scard__info">
+            <div class="scard__top"><span class="scard__kind">Desktop software</span><span>VB.NET · Access</span></div>
+            <h3 class="scard__title"><a class="scard__link" href="projects/nettocar.html">NETTOCAR</a></h3>
+            <p class="scard__text">A Windows application that runs a car-wash business day to day: services and pricing, clients, staff, agencies, suppliers, stock movements and low-stock alerts.</p>
+            <div class="scard__foot">
+              <div class="tags"><span class="tag">VB.NET</span><span class="tag">Windows Forms</span><span class="tag">MS Access</span></div>
+              <span class="link-arrow">View case study <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </div>
+            <span class="scard__num" aria-hidden="true">02</span>
+          </div>
+          <div class="scard__media">
+            <div class="frame ">
+            <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · tableau de bord</span></div>
+            <img src="assets/img/nettocar-dashboard.jpg" alt="NETTOCAR — Management software for a car-wash business" loading="lazy" decoding="async">
+          </div>
+          </div>
+        </article>
+        <article class="scard" style="--i:2;--tint:#d9d4c7" data-cursor="View">
+          <div class="scard__info">
+            <div class="scard__top"><span class="scard__kind">E-commerce</span><span>HTML · CSS · JS</span></div>
+            <h3 class="scard__title"><a class="scard__link" href="projects/sneaker-store.html">Sneaker Store</a></h3>
+            <p class="scard__text">An Adidas-inspired storefront concept with a home page, collection listing and a product page built around a simple order form.</p>
+            <div class="scard__foot">
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span></div>
+              <span class="link-arrow">View case study <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </div>
+            <span class="scard__num" aria-hidden="true">03</span>
+          </div>
+          <div class="scard__media">
+            <div class="frame ">
+            <div class="frame__bar"><i></i><i></i><i></i><span>store · home</span></div>
+            <img src="assets/img/store-home.jpg" alt="Sneaker Store — Responsive storefront concept" loading="lazy" decoding="async">
+          </div>
+          </div>
+        </article>
+        <article class="scard" style="--i:3;--tint:#e0475f" data-cursor="View">
+          <div class="scard__info">
+            <div class="scard__top"><span class="scard__kind">Desktop software</span><span>Java · Swing</span></div>
+            <h3 class="scard__title"><a class="scard__link" href="projects/storemanager.html">StoreManager</a></h3>
+            <p class="scard__text">A Java Swing application to run a shop: stock, sales, orders, invoices, employees, suppliers and clients — backed by MySQL through JDBC.</p>
+            <div class="scard__foot">
+              <div class="tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">MySQL</span><span class="tag">JDBC</span></div>
+              <span class="link-arrow">View case study <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </div>
+            <span class="scard__num" aria-hidden="true">04</span>
+          </div>
+          <div class="scard__media">
+            <div class="frame ">
+            <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · main window</span></div>
+            <img src="assets/img/storemanager-dashboard.jpg" alt="StoreManager — Retail management application" loading="lazy" decoding="async">
+          </div>
+          </div>
+        </article>
+        <article class="scard" style="--i:4;--tint:#9b6bff" data-cursor="View">
+          <div class="scard__info">
+            <div class="scard__top"><span class="scard__kind">Brand identity</span><span>Photoshop</span></div>
+            <h3 class="scard__title"><a class="scard__link" href="projects/lumieres-urbaines.html">Lumières Urbaines</a></h3>
+            <p class="scard__text">Logo, A3 print poster and web banner for a digital-arts festival concept in Lyon, built around light trails and a neon palette.</p>
+            <div class="scard__foot">
+              <div class="tags"><span class="tag">Photoshop</span><span class="tag">Logo</span><span class="tag">Print</span><span class="tag">Web banner</span></div>
+              <span class="link-arrow">View case study <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </div>
+            <span class="scard__num" aria-hidden="true">05</span>
+          </div>
+          <div class="scard__media">
+            <div class="frame frame--poster">
+            <div class="frame__bar"><i></i><i></i><i></i><span>lumieres-urbaines · poster-a3</span></div>
+            <img src="assets/img/lumieres-poster.jpg" alt="Lumières Urbaines — Visual identity for a digital-arts festival" loading="lazy" decoding="async">
+          </div>
+          </div>
+        </article>
+        <article class="scard" style="--i:5;--tint:#7bd88f" data-cursor="View">
+          <div class="scard__info">
+            <div class="scard__top"><span class="scard__kind">Console app</span><span>C</span></div>
+            <h3 class="scard__title"><a class="scard__link" href="projects/weekly-planner.html">Weekly Planner</a></h3>
+            <p class="scard__text">A C program to add, view, search and delete weekly tasks, with save and load to file. A foundations project in algorithms and data structures.</p>
+            <div class="scard__foot">
+              <div class="tags"><span class="tag">C</span><span class="tag">File I/O</span><span class="tag">Algorithms</span></div>
+              <span class="link-arrow">View case study <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+            </div>
+            <span class="scard__num" aria-hidden="true">06</span>
+          </div>
+          <div class="scard__media">
+            <div class="frame frame--contain">
+            <div class="frame__bar"><i></i><i></i><i></i><span>planner · main menu</span></div>
+            <img src="assets/img/planner-gph.png" alt="Weekly Planner — Command-line weekly planning tool" loading="lazy" decoding="async">
+          </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow reveal">Services</span>
+        <h2 class="h2 split">What I can <span class="serif accent">build for you</span></h2>
+        <p class="reveal">From a first website to the internal tool your team uses every day. One developer from first call to launch — no hand-offs, no lost details.</p>
+      </div>
+      <div class="srv-list">
+        <a class="srv reveal" href="#contact">
+          <span class="srv__num">01</span>
+          <h3 class="srv__title">Web apps <span class="serif">&amp; dashboards</span></h3>
+          <div class="srv__body">
+            <p>Custom back-office tools to manage your stock, clients, suppliers or catalogue — from any browser, structured around how your business really works.</p>
+            <ul class="srv__tags"><li>Database design</li><li>Dashboards &amp; search</li><li>Admin areas</li></ul>
+            <span class="srv__stack">PHP · MySQL · JavaScript</span>
+          </div>
+          <span class="srv__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+        </a>
+        <a class="srv reveal" href="#contact">
+          <span class="srv__num">02</span>
+          <h3 class="srv__title">Business <span class="serif">websites</span></h3>
+          <div class="srv__body">
+            <p>Fast, responsive websites and landing pages that explain what you do in seconds and make it easy to contact you or buy.</p>
+            <ul class="srv__tags"><li>Mobile-first</li><li>SEO-ready</li><li>Fast loading</li></ul>
+            <span class="srv__stack">HTML · CSS · JavaScript · Bootstrap</span>
+          </div>
+          <span class="srv__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+        </a>
+        <a class="srv reveal" href="#contact">
+          <span class="srv__num">03</span>
+          <h3 class="srv__title">Online <span class="serif">stores</span></h3>
+          <div class="srv__body">
+            <p>Storefronts that present your products clearly and turn visitors into orders — from the home page to the product page and order form.</p>
+            <ul class="srv__tags"><li>Product pages</li><li>Simple ordering</li><li>Mobile shoppers</li></ul>
+            <span class="srv__stack">HTML · CSS · JavaScript · PHP</span>
+          </div>
+          <span class="srv__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+        </a>
+        <a class="srv reveal" href="#contact">
+          <span class="srv__num">04</span>
+          <h3 class="srv__title">Desktop <span class="serif">software</span></h3>
+          <div class="srv__body">
+            <p>Windows applications for teams that need a dependable tool on-site: stock, sales, invoices and staff — all connected to one database.</p>
+            <ul class="srv__tags"><li>Stock alerts</li><li>Invoices</li><li>Printable lists</li></ul>
+            <span class="srv__stack">Java Swing · VB.NET · SQL</span>
+          </div>
+          <span class="srv__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span>
+        </a>
+      </div>
+      <div class="services-note reveal">
+        <p>Also available: logos, posters, banners and social visuals designed in Photoshop.</p>
+        <a class="link-arrow" href="projects/lumieres-urbaines.html">See a branding project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow reveal">Process</span>
+        <h2 class="h2 split">A simple way <span class="serif accent">to work together</span></h2>
+        <p class="reveal">You always know what is happening, what comes next, and what it costs.</p>
+      </div>
+      <ol class="process">
+        <li class="process__line" aria-hidden="true"><span class="process__fill"></span></li>
+        <li class="step"><span class="step__dot"></span><span class="step__num">01</span><h3>Discovery call</h3><p>A free call to understand your business, your goals and what the project needs to achieve.</p></li>
+        <li class="step"><span class="step__dot"></span><span class="step__num">02</span><h3>Proposal &amp; plan</h3><p>A written scope, timeline and quote — agreed before any work starts. No surprises.</p></li>
+        <li class="step"><span class="step__dot"></span><span class="step__num">03</span><h3>Design &amp; build</h3><p>Regular progress updates and previews you can test, so feedback happens early.</p></li>
+        <li class="step"><span class="step__dot"></span><span class="step__num">04</span><h3>Launch &amp; support</h3><p>Testing, deployment and a hand-over you can understand — plus support after launch.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ TOOLBOX MARQUEE ============ -->
+  <div class="toolbelt" id="toolbelt">
+    <div class="marquee marquee--tech" aria-hidden="true">
+      <div class="marquee__track"><div class="marquee__group"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">Angular</span><span class="chip">SQL / PL-SQL</span></div><div class="marquee__group"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">Angular</span><span class="chip">SQL / PL-SQL</span></div></div>
+    </div>
+    <div class="marquee marquee--tech is-reverse" aria-hidden="true">
+      <div class="marquee__track"><div class="marquee__group"><span class="chip">Java</span><span class="chip">Swing</span><span class="chip">JDBC</span><span class="chip">VB.NET</span><span class="chip">Windows Forms</span><span class="chip">MS Access</span><span class="chip">UML</span><span class="chip">Merise</span><span class="chip">Photoshop</span><span class="chip">C</span></div><div class="marquee__group"><span class="chip">Java</span><span class="chip">Swing</span><span class="chip">JDBC</span><span class="chip">VB.NET</span><span class="chip">Windows Forms</span><span class="chip">MS Access</span><span class="chip">UML</span><span class="chip">Merise</span><span class="chip">Photoshop</span><span class="chip">C</span></div></div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container about">
+      <figure class="about__photo reveal">
+        <img src="assets/img/mourad-nourti.jpg" alt="Portrait of Mourad Nourti" width="1000" height="1250" loading="lazy" data-parallax="12">
+        <figcaption>
+          <div><strong>Mourad Nourti</strong><span>Web &amp; software developer</span></div>
+          <span class="badge">Freelance</span>
+        </figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow reveal">About</span>
+        <h2 class="h2 split">Developer first, <span class="serif accent">with an eye for design.</span></h2>
+        <div class="scrub-group">
+          <p class="scrub-text">I build software that makes everyday work easier. Most of my projects start with a business that has outgrown its spreadsheets — an optical store with a huge catalogue, a car wash with stock to track, a shop that needs invoices.</p>
+          <p class="scrub-text">I handle the whole project: analysing the need, designing the database, building the interface and testing it — on the web or on the desktop. And because I also design, the result <em>looks as good as it works.</em></p>
+        </div>
+        <div class="principles">
+          <div class="principle reveal" data-spotlight><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-eye"/></svg><h3>Clarity first</h3><p>Interfaces your team understands without a manual.</p></div>
+          <div class="principle reveal" style="--d:.08s" data-spotlight><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-layers"/></svg><h3>Solid foundations</h3><p>Well-structured data that stays reliable as you grow.</p></div>
+          <div class="principle reveal" style="--d:.16s" data-spotlight><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-chat"/></svg><h3>Honest communication</h3><p>Clear scope, regular updates, no jargon.</p></div>
+        </div>
+        <dl class="toolbox reveal">
+          <div class="toolbox__row"><dt>Front-end</dt><dd>HTML5, CSS3, JavaScript, Bootstrap, Angular</dd></div>
+          <div class="toolbox__row"><dt>Back-end &amp; data</dt><dd>PHP, MySQL, SQL / PL-SQL, JDBC</dd></div>
+          <div class="toolbox__row"><dt>Desktop</dt><dd>Java (Swing), VB.NET (Windows Forms), MS Access</dd></div>
+          <div class="toolbox__row"><dt>Analysis &amp; design</dt><dd>UML, Merise, Adobe Photoshop</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div>
+        <span class="eyebrow reveal">FAQ</span>
+        <h2 class="h2 split">Questions <span class="serif accent">clients ask</span></h2>
+        <p class="lead reveal">Something else on your mind? <a class="link-arrow" href="#contact">Ask me directly <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>What kind of projects do you take on?</summary>
+          <p>Business websites and landing pages, online stores, web applications and dashboards, and desktop management software. If you're not sure your project fits, send me a message — I'll tell you honestly.</p>
+        </details>
+        <details>
+          <summary>How long does a project take?</summary>
+          <p>A simple website usually takes 2–4 weeks. A web application or management tool takes longer depending on the number of modules. You get a clear timeline in the proposal, before anything starts.</p>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <p>Every project is different, so I quote after a short call once I understand the scope. You receive a written quote and you only commit once you agree with it.</p>
+        </details>
+        <details>
+          <summary>Can you improve an existing website or application?</summary>
+          <p>Yes. I can redesign, fix or extend an existing website or tool — for example adding a module, cleaning up the interface or improving performance.</p>
+        </details>
+        <details>
+          <summary>Do you provide support after launch?</summary>
+          <p>Yes. I can handle updates, maintenance and improvements after delivery, so your project keeps working and looking professional.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact__head">
+        <span class="eyebrow reveal">Contact</span>
+        <h2 class="contact__title split">Let's build <span class="serif accent">something great.</span></h2>
+        <p class="lead reveal">Tell me what you want to build — a website, a store or a tool for your team. I reply to every message, usually within 24 hours.</p>
+      </div>
+      <div class="contact__grid">
+        <div class="reveal">
+          <a class="big-circle" href="mailto:mouradnourti13@gmail.com" data-magnetic="0.35">
+            <span><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-mail"/></svg>Email me<br>directly</span>
+          </a>
+          <div class="contact__channels">
+            <div class="channel">
+              <span class="channel__label">Email</span>
+              <span style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0">
+                <a class="channel__value" href="mailto:mouradnourti13@gmail.com">mouradnourti13@gmail.com</a>
+                <button class="copy-btn" type="button" data-copy="mouradnourti13@gmail.com" aria-label="Copy email address"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </span>
+            </div>
+            <div class="channel">
+              <span class="channel__label">LinkedIn</span>
+              <a class="channel__value" href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener">Mourad Nourti <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            </div>
+            <div class="channel">
+              <span class="channel__label">GitHub</span>
+              <a class="channel__value" href="https://github.com/Mouradnourti" target="_blank" rel="noopener">@Mouradnourti <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contact-form" data-to="mouradnourti13@gmail.com" novalidate data-spotlight>
+          <p class="form__title">Tell me about your project</p>
+          <div class="form__row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required>
+            </div>
+          </div>
+          <fieldset class="field" style="border:0;padding:0">
+            <legend style="font-size:.85rem;color:var(--muted);margin-bottom:8px">I need…</legend>
+            <div class="chips">
+              <input type="radio" name="type" id="t1" value="Business website" required><label for="t1">Website</label>
+              <input type="radio" name="type" id="t2" value="Online store"><label for="t2">Online store</label>
+              <input type="radio" name="type" id="t3" value="Web application / dashboard"><label for="t3">Web app</label>
+              <input type="radio" name="type" id="t4" value="Desktop software"><label for="t4">Desktop software</label>
+              <input type="radio" name="type" id="t5" value="Design / branding"><label for="t5">Design</label>
+              <input type="radio" name="type" id="t6" value="Something else"><label for="t6">Other</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-timeline">Timeline <span class="muted">(optional)</span></label>
+            <select id="f-timeline" name="timeline">
+              <option value="" selected>Flexible</option>
+              <option>As soon as possible</option>
+              <option>Within a month</option>
+              <option>In 1–3 months</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">About your project</label>
+            <textarea id="f-msg" name="message" rows="5" placeholder="What do you want to build, and why?" required></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Send message <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+          <p class="form__note">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; <span data-year>2026</span> Mourad Nourti &middot; Web &amp; software developer</p>
+    <div class="socials">
+        <a href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a href="https://github.com/Mouradnourti" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a href="https://www.instagram.com/morad_norti/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a href="https://x.com/mourad_nourti" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-x"/></svg></a>
+      </div>
+    <a class="to-top" href="#top">Back to top <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </div>
+  <p class="wordmark" aria-hidden="true"><span>Mourad <span class="serif">Nourti</span></span></p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

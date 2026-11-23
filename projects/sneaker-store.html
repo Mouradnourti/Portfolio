@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-page="case">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sneaker Store — Responsive storefront concept | Mourad Nourti</title>
+  <meta name="description" content="A responsive storefront concept for a sneaker shop - designed to showcase products clearly and make ordering as simple as filling in one form.">
+  <meta name="author" content="Mourad Nourti">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sneaker Store — Responsive storefront concept | Mourad Nourti">
+  <meta property="og:description" content="A responsive storefront concept for a sneaker shop - designed to showcase products clearly and make ordering as simple as filling in one form.">
+  <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script>
+    (function(){var d=document.documentElement;d.classList.add("js");
+    try{if(sessionStorage.getItem("mn-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pt");
+    else if(d.getAttribute("data-page")==="home"&&!sessionStorage.getItem("mn-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("loading");}catch(e){}
+    setTimeout(function(){d.classList.remove("loading","pt");d.classList.add("ready")},4000);})();
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+</svg>
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="brand" href="../index.html" aria-label="Mourad Nourti — home">
+      <span class="brand__mark">m</span>
+      <span class="brand__name">Mourad Nourti</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--primary btn--sm" href="../index.html#contact" data-magnetic="0.25">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon icon--stroke icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--stroke icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="../index.html#work" style="--mi:0">Work<span>01</span></a></li>
+      <li><a href="../index.html#services" style="--mi:1">Services<span>02</span></a></li>
+      <li><a href="../index.html#process" style="--mi:2">Process<span>03</span></a></li>
+      <li><a href="../index.html#about" style="--mi:3">About<span>04</span></a></li>
+      <li><a href="../index.html#faq" style="--mi:4">FAQ<span>05</span></a></li>
+      <li><a href="../index.html#contact" style="--mi:5">Contact<span>06</span></a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--primary" href="../index.html#contact">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+</div>
+
+<main id="main" class="case" style="--tint:#d9d4c7">
+  <section class="case-hero">
+    <div class="container">
+      <div class="crumbs reveal"><a href="../index.html#work"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-l"/></svg> All work</a><span>/</span><span>Sneaker Store</span></div>
+      <div class="case-hero__top">
+        <div>
+          <span class="eyebrow reveal">E-commerce · HTML · CSS · JS</span>
+          <h1 class="case-title split">Sneaker Store</h1>
+          <p class="lead reveal">A responsive storefront concept for a sneaker shop — designed to showcase products clearly and make ordering as simple as filling in one form.</p>
+        </div>
+        <div class="case-hero__actions reveal"><a class="btn btn--primary" href="../store/projetdemo.html" target="_blank" rel="noopener">Open live demo <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+      </div>
+      <dl class="case-meta reveal"><div><dt>Type</dt><dd>E-commerce front-end</dd></div><div><dt>Platform</dt><dd>Web · mobile-first</dd></div><div><dt>Stack</dt><dd>HTML, CSS, JavaScript</dd></div><div><dt>Scope</dt><dd>3 pages · study project</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="case-cover">
+    <div class="container">
+      <div class="case-cover__wrap">
+        <div>
+          <div class="frame ">
+            <div class="frame__bar"><i></i><i></i><i></i><span>store · home</span></div>
+            <img src="../assets/img/store-home.jpg" alt="Sneaker Store — main screen" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container case-split">
+      <div>
+        <span class="eyebrow reveal">Overview</span>
+        <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
+      </div>
+      <div class="case-prose">
+        <div class="reveal"><h3>The brief</h3><p>Small shops selling online need a storefront that looks trustworthy, loads fast on a phone and turns a visitor into an order with as little friction as possible.</p></div>
+        <div class="reveal"><h3>What I built</h3><p>A three-page storefront: a home page with featured products, collections and brand story; a collection page listing the full range; and a product page with images, benefits, related products and an order form. Built with hand-written HTML, CSS and JavaScript.</p></div>
+        <div class="reveal"><h3>Design approach</h3><p>Large product imagery on clean, light backgrounds, a sticky header with search and cart, and a single clear call to action on every product. This is a study project using Adidas products as sample content; it is not affiliated with the brand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow reveal">Key features</span>
+        <h2 class="h2 split">What it <span class="serif">does</span></h2>
+      </div>
+      <div class="features">
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Home page</h3><p>Hero banner, featured products, collections and brand story.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Collection page</h3><p>The full product range in a responsive grid.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Product page</h3><p>Product details, benefits and related products.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Order form</h3><p>A short form so customers can order without creating an account.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Header</h3><p>Sticky navigation with search and a cart counter.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Responsive</h3><p>Layouts that adapt from desktop to mobile.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <a class="next-project reveal" href="../store/projetdemo.html" target="_blank" rel="noopener" data-cursor="Open">
+        <div class="next-project__label"><span class="eyebrow">Live demo</span><span class="next-project__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></span></div>
+        <p class="next-project__title">Browse the store</p>
+        <p class="next-project__sub">Home, collection and product pages — open the working demo in a new tab.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow reveal">Stack</span>
+        <h2 class="h2 split">Built <span class="serif">with</span></h2>
+      </div>
+      <div class="stack-row reveal"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Responsive design</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <a class="next-project reveal" href="storemanager.html" style="--next-tint:#e0475f" data-cursor="Next">
+        <div class="next-project__label"><span class="eyebrow">Next project</span><span class="next-project__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></div>
+        <p class="next-project__title">StoreManager</p>
+        <p class="next-project__sub">Retail management application</p>
+      </a>
+      <div class="cta-band reveal">
+        <p class="h3">Need something like this for your business?</p>
+        <a class="btn" href="../index.html#contact" data-magnetic="0.3">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; <span data-year>2026</span> Mourad Nourti &middot; Web &amp; software developer</p>
+    <div class="socials">
+        <a href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a href="https://github.com/Mouradnourti" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a href="https://www.instagram.com/morad_norti/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a href="https://x.com/mourad_nourti" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-x"/></svg></a>
+      </div>
+    <a class="to-top" href="#top">Back to top <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+  </div>
+  <p class="wordmark" aria-hidden="true"><span>Mourad <span class="serif">Nourti</span></span></p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
