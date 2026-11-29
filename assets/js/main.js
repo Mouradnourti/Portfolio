@@ -409,6 +409,8 @@
       var labelled = t.closest("[data-cursor]");
       var field = t.closest("input, textarea, select");
       var link = t.closest("a, button, summary, label, [role='button']");
+      // A real button inside a labelled card gets the normal link ring, not the card label
+      if (labelled && link && link !== labelled && labelled.contains(link) && !link.classList.contains("scard__link")) labelled = null;
       ring.classList.toggle("is-label", !!labelled);
       ring.classList.toggle("is-link", !labelled && !!link);
       label.textContent = labelled ? labelled.getAttribute("data-cursor") : "";
