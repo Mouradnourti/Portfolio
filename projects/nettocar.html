@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NETTOCAR — Management software for a car-wash business | Mourad Nourti</title>
-  <meta name="description" content="A desktop application that brings every part of a car-wash business - services, clients, staff, agencies, suppliers and stock - into one fast, structured tool.">
+  <title>NETTOCAR — Car-wash management with a live washing queue | Mourad Nourti</title>
+  <meta name="description" content="A desktop application that runs a car-wash centre from the moment a car arrives to the moment it is handed back - rebuilt in version 2.0 around a live washing queue and a real-time dashboard.">
   <meta name="author" content="Mourad Nourti">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NETTOCAR — Management software for a car-wash business | Mourad Nourti">
-  <meta property="og:description" content="A desktop application that brings every part of a car-wash business - services, clients, staff, agencies, suppliers and stock - into one fast, structured tool.">
+  <meta property="og:title" content="NETTOCAR — Car-wash management with a live washing queue | Mourad Nourti">
+  <meta property="og:description" content="A desktop application that runs a car-wash centre from the moment a car arrives to the moment it is handed back - rebuilt in version 2.0 around a live washing queue and a real-time dashboard.">
   <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -88,11 +88,11 @@
         <div>
           <span class="eyebrow reveal">Desktop software · VB.NET · Access</span>
           <h1 class="case-title split">NETTOCAR</h1>
-          <p class="lead reveal">A desktop application that brings every part of a car-wash business — services, clients, staff, agencies, suppliers and stock — into one fast, structured tool.</p>
+          <p class="lead reveal">A desktop application that runs a car-wash centre from the moment a car arrives to the moment it is handed back — rebuilt in version 2.0 around a live washing queue and a real-time dashboard.</p>
         </div>
         <div class="case-hero__actions reveal"><a class="btn btn--ghost" href="https://github.com/Mouradnourti/nettocar" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
       </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Desktop software</dd></div><div><dt>Platform</dt><dd>Windows</dd></div><div><dt>Stack</dt><dd>VB.NET, WinForms, MS Access</dd></div><div><dt>Scope</dt><dd>8 management modules</dd></div></dl>
+      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Desktop software</dd></div><div><dt>Platform</dt><dd>Windows · .NET 4.8</dd></div><div><dt>Stack</dt><dd>VB.NET, WinForms, GDI+, Access</dd></div><div><dt>Scope</dt><dd>9 modules · v2.0</dd></div></dl>
     </div>
   </section>
 
@@ -101,8 +101,8 @@
       <div class="case-cover__wrap">
         <div>
           <div class="frame ">
-            <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · tableau de bord</span></div>
-            <img src="../assets/img/nettocar-dashboard.jpg" alt="NETTOCAR — main screen" fetchpriority="high">
+            <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · lavages</span></div>
+            <img src="../assets/img/nettocar-washes.jpg" alt="NETTOCAR — main screen" fetchpriority="high">
           </div>
         </div>
       </div>
@@ -116,9 +116,9 @@
         <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
       </div>
       <div class="case-prose">
-        <div class="reveal"><h3>The brief</h3><p>A car-wash business runs on many moving parts: services and prices, several agencies, staff, suppliers and a stock of products that must never run out. Tracking all of this by hand leads to errors and missed restocks.</p></div>
-        <div class="reveal"><h3>What I built</h3><p>NETTOCAR is a VB.NET Windows application backed by an Access database. From the dashboard, each module opens a dedicated window to manage, search, edit, delete, display and print records. Stock entries and exits are tracked, and alerts flag products that fall under their threshold.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>A bold top navigation and large, colour-coded module cards make the most common tasks one click away. Each window follows the same layout, so staff learn the tool once and use it everywhere.</p></div>
+        <div class="reveal"><h3>The brief</h3><p>A car-wash centre juggles cars waiting, cars being washed and cars ready to hand back, while also managing services, clients, staff and the cleaning products it uses. The first version of NETTOCAR covered the back office in 15 separate windows — but nothing tracked the washes themselves.</p></div>
+        <div class="reveal"><h3>What I built</h3><p>Version 2.0 is a full rewrite in VB.NET. A new Washes module registers each car on arrival with automatic pricing and shows it on a live board, from waiting to in progress to ready, with one-click steps and a printable ticket. A real-time dashboard shows today's revenue, washes, cars on site and stock alerts. Stock movements are saved in transactions and can never go below zero, and an existing version 1 database upgrades itself on first start.</p></div>
+        <div class="reveal"><h3>Design approach</h3><p>No third-party UI library: I built the design system in GDI+ — cards, flat buttons, styled grids with status badges, vector icons and charts — in NETTOCAR's red, sharp on high-DPI screens. A generic list screen driven by declarative specs keeps clients, services, agencies, staff and suppliers consistent, each with search, sorting and CSV export.</p></div>
       </div>
     </div>
   </section>
@@ -130,12 +130,12 @@
         <h2 class="h2 split">What it <span class="serif">does</span></h2>
       </div>
       <div class="features">
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Services</h3><p>Car-wash services with prices, durations and descriptions.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Agencies</h3><p>Locations, their information and the person in charge.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Products</h3><p>Products with quantities, prices and stock thresholds.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Employees</h3><p>Staff records, positions and salaries.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Suppliers &amp; clients</h3><p>Contacts and details for suppliers and customers, searchable in seconds.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Stock &amp; alerts</h3><p>Stock entries and exits with history, plus automatic low-stock alerts.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Live washing queue</h3><p>Every car on a board — waiting, in progress, ready — moved along in one click, with elapsed time.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Arrival &amp; tickets</h3><p>Register plate, model, client or walk-in and service with automatic price; print a customer ticket.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Real-time dashboard</h3><p>Today's revenue with trend, washes, cars on site, stock alerts, 14-day chart and top services.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Safe stock</h3><p>Entries and exits saved in one transaction, never below zero, with alert thresholds and a journal.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Clients &amp; services</h3><p>Washes and total spent per client; services performed over the last 30 days.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Search &amp; export</h3><p>Instant search, sortable columns and CSV export on every list, with deletion guards.</p></div>
       </div>
     </div>
   </section>
@@ -150,76 +150,67 @@
       </div>
       <div class="gallery">
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-services.jpg" data-caption="Services — Services, prices and durations" aria-label="Enlarge: Services">
+          <button type="button" data-lightbox="../assets/img/nettocar-dashboard.jpg" data-caption="Dashboard — Today's figures, trends and the live queue" aria-label="Enlarge: Dashboard">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · services</span></div>
-              <img src="../assets/img/nettocar-services.jpg" alt="NETTOCAR — Services" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · dashboard</span></div>
+              <img src="../assets/img/nettocar-dashboard.jpg" alt="NETTOCAR — Dashboard" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Services</strong><span>Services, prices and durations</span></figcaption>
+          <figcaption><strong>Dashboard</strong><span>Today's figures, trends and the live queue</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-clients.jpg" data-caption="Clients — Customer records" aria-label="Enlarge: Clients">
+          <button type="button" data-lightbox="../assets/img/nettocar-washes-history.jpg" data-caption="Wash history — Every wash with status, price and client" aria-label="Enlarge: Wash history">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · wash history</span></div>
+              <img src="../assets/img/nettocar-washes-history.jpg" alt="NETTOCAR — Wash history" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Wash history</strong><span>Every wash with status, price and client</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/nettocar-products.jpg" data-caption="Products & stock — Levels, thresholds and stock value" aria-label="Enlarge: Products & stock">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · products & stock</span></div>
+              <img src="../assets/img/nettocar-products.jpg" alt="NETTOCAR — Products & stock" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Products &amp; stock</strong><span>Levels, thresholds and stock value</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/nettocar-clients.jpg" data-caption="Clients — Washes and total spent per client" aria-label="Enlarge: Clients">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · clients</span></div>
               <img src="../assets/img/nettocar-clients.jpg" alt="NETTOCAR — Clients" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Clients</strong><span>Customer records</span></figcaption>
+          <figcaption><strong>Clients</strong><span>Washes and total spent per client</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-produits.jpg" data-caption="Products — Products and stock thresholds" aria-label="Enlarge: Products">
+          <button type="button" data-lightbox="../assets/img/nettocar-services.jpg" data-caption="Services — Prices, durations and 30-day volume" aria-label="Enlarge: Services">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · products</span></div>
-              <img src="../assets/img/nettocar-produits.jpg" alt="NETTOCAR — Products" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · services</span></div>
+              <img src="../assets/img/nettocar-services.jpg" alt="NETTOCAR — Services" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Products</strong><span>Products and stock thresholds</span></figcaption>
+          <figcaption><strong>Services</strong><span>Prices, durations and 30-day volume</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-stock.jpg" data-caption="Stock movements — Entries and exits" aria-label="Enlarge: Stock movements">
+          <button type="button" data-lightbox="../assets/img/nettocar-movements.jpg" data-caption="Stock movements — Journal of entries and exits" aria-label="Enlarge: Stock movements">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · stock movements</span></div>
-              <img src="../assets/img/nettocar-stock.jpg" alt="NETTOCAR — Stock movements" loading="lazy" decoding="async">
+              <img src="../assets/img/nettocar-movements.jpg" alt="NETTOCAR — Stock movements" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Stock movements</strong><span>Entries and exits</span></figcaption>
+          <figcaption><strong>Stock movements</strong><span>Journal of entries and exits</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-alertes.jpg" data-caption="Stock alerts — Products under threshold" aria-label="Enlarge: Stock alerts">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · stock alerts</span></div>
-              <img src="../assets/img/nettocar-alertes.jpg" alt="NETTOCAR — Stock alerts" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Stock alerts</strong><span>Products under threshold</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-employes.jpg" data-caption="Employees — Staff and positions" aria-label="Enlarge: Employees">
+          <button type="button" data-lightbox="../assets/img/nettocar-employees.jpg" data-caption="Employees — Team, roles and salaries" aria-label="Enlarge: Employees">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · employees</span></div>
-              <img src="../assets/img/nettocar-employes.jpg" alt="NETTOCAR — Employees" loading="lazy" decoding="async">
+              <img src="../assets/img/nettocar-employees.jpg" alt="NETTOCAR — Employees" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Employees</strong><span>Staff and positions</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-agences.jpg" data-caption="Agencies — Locations and managers" aria-label="Enlarge: Agencies">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · agencies</span></div>
-              <img src="../assets/img/nettocar-agences.jpg" alt="NETTOCAR — Agencies" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Agencies</strong><span>Locations and managers</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/nettocar-fournisseurs.jpg" data-caption="Suppliers — Supplier contacts" aria-label="Enlarge: Suppliers">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>nettocar · suppliers</span></div>
-              <img src="../assets/img/nettocar-fournisseurs.jpg" alt="NETTOCAR — Suppliers" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Suppliers</strong><span>Supplier contacts</span></figcaption>
+          <figcaption><strong>Employees</strong><span>Team, roles and salaries</span></figcaption>
         </figure>
       </div>
     </div>
@@ -231,7 +222,7 @@
         <span class="eyebrow reveal">Stack</span>
         <h2 class="h2 split">Built <span class="serif">with</span></h2>
       </div>
-      <div class="stack-row reveal"><span class="tag">VB.NET</span><span class="tag">Windows Forms</span><span class="tag">MS Access</span><span class="tag">CRUD</span><span class="tag">Search</span><span class="tag">Printing</span></div>
+      <div class="stack-row reveal"><span class="tag">VB.NET</span><span class="tag">Windows Forms</span><span class="tag">GDI+</span><span class="tag">.NET Framework 4.8</span><span class="tag">MS Access</span><span class="tag">OleDb</span><span class="tag">Transactions</span><span class="tag">CSV export</span></div>
     </div>
   </section>
 
