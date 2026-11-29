@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StoreManager — Retail management application | Mourad Nourti</title>
-  <meta name="description" content="A desktop application that centralises the daily operations of a retail store - stock, sales, orders, invoices, staff, suppliers and clients.">
+  <title>StoreManager — Retail management & point of sale | Mourad Nourti</title>
+  <meta name="description" content="A desktop application that runs the daily operations of a retail store - from the till to the stock room - redesigned from the ground up in version 2.0 with a live dashboard and a point-of-sale screen.">
   <meta name="author" content="Mourad Nourti">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="StoreManager — Retail management application | Mourad Nourti">
-  <meta property="og:description" content="A desktop application that centralises the daily operations of a retail store - stock, sales, orders, invoices, staff, suppliers and clients.">
+  <meta property="og:title" content="StoreManager — Retail management & point of sale | Mourad Nourti">
+  <meta property="og:description" content="A desktop application that runs the daily operations of a retail store - from the till to the stock room - redesigned from the ground up in version 2.0 with a live dashboard and a point-of-sale screen.">
   <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -86,13 +86,13 @@
       <div class="crumbs reveal"><a href="../index.html#work"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-l"/></svg> All work</a><span>/</span><span>StoreManager</span></div>
       <div class="case-hero__top">
         <div>
-          <span class="eyebrow reveal">Desktop software · Java · Swing</span>
+          <span class="eyebrow reveal">Desktop software · Java 21 · Swing</span>
           <h1 class="case-title split">StoreManager</h1>
-          <p class="lead reveal">A desktop application that centralises the daily operations of a retail store — stock, sales, orders, invoices, staff, suppliers and clients.</p>
+          <p class="lead reveal">A desktop application that runs the daily operations of a retail store — from the till to the stock room — redesigned from the ground up in version 2.0 with a live dashboard and a point-of-sale screen.</p>
         </div>
         <div class="case-hero__actions reveal"><a class="btn btn--ghost" href="https://github.com/Mouradnourti/storemanager" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
       </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Desktop software</dd></div><div><dt>Platform</dt><dd>Windows · Java</dd></div><div><dt>Stack</dt><dd>Java, Swing, MySQL, JDBC</dd></div><div><dt>Scope</dt><dd>6 management modules</dd></div></dl>
+      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Desktop software</dd></div><div><dt>Platform</dt><dd>Windows · Java 21</dd></div><div><dt>Stack</dt><dd>Java, Swing, Java2D, MySQL</dd></div><div><dt>Scope</dt><dd>8 modules · v2.0</dd></div></dl>
     </div>
   </section>
 
@@ -101,7 +101,7 @@
       <div class="case-cover__wrap">
         <div>
           <div class="frame ">
-            <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · main window</span></div>
+            <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · tableau de bord</span></div>
             <img src="../assets/img/storemanager-dashboard.jpg" alt="StoreManager — main screen" fetchpriority="high">
           </div>
         </div>
@@ -116,9 +116,9 @@
         <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
       </div>
       <div class="case-prose">
-        <div class="reveal"><h3>The brief</h3><p>A shop needs to know what is in stock, what has been sold and ordered, and who its clients and suppliers are — and it needs invoices it can hand to customers.</p></div>
-        <div class="reveal"><h3>What I built</h3><p>StoreManager is a Java desktop application with a Swing (JFrame) interface, connected to a MySQL database through JDBC. The main window gives one-click access to six modules, each opening its own window to add, edit, delete and search records.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>A simple tile-based main menu so each part of the business is one click away, and consistent forms across modules so the tool is easy to learn.</p></div>
+        <div class="reveal"><h3>The brief</h3><p>A shop needs to sell quickly at the counter, never run out of its best products, follow customer orders and hand out proper invoices. The first version of StoreManager covered the basics, but with separate fixed-size windows, one product per sale and SQL built from raw text input.</p></div>
+        <div class="reveal"><h3>What I built</h3><p>Version 2.0 is a full rewrite: one window with a sidebar, a dashboard with live figures and a revenue chart, a point of sale with a multi-product cart, an order workflow that reserves and releases stock, professional invoices with VAT, and a new suppliers module. Every query uses prepared statements, sales and orders are saved in transactions, and an existing version 1 database upgrades itself on first start.</p></div>
+        <div class="reveal"><h3>Design approach</h3><p>No external UI library: I built a small design system in Java2D — cards, flat buttons, styled tables with status badges, vector icons and a bar chart — around one crimson accent. Every list gets instant search, sorting and CSV export, and destructive actions are confirmed or blocked when records are in use.</p></div>
       </div>
     </div>
   </section>
@@ -130,12 +130,12 @@
         <h2 class="h2 split">What it <span class="serif">does</span></h2>
       </div>
       <div class="features">
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Stock</h3><p>Products, available quantities, prices and stock information.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Sales</h3><p>Create and track sales with products, quantities and totals.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Orders</h3><p>Customer orders with products and status tracking.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Invoices</h3><p>Generate and view invoices linked to sales and orders.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Employees</h3><p>Staff, positions and professional information.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Suppliers &amp; clients</h3><p>Contact details for every supplier and client.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Live dashboard</h3><p>Monthly revenue with trend, sales count and average basket, stock value, stock alerts, 6-month chart, best sellers.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Point of sale</h3><p>Multi-product cart with live total and stock checks; one click saves the sale and updates stock in one transaction.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Orders workflow</h3><p>From pending to delivered with coloured statuses; cancelling an order puts its stock back.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Invoices</h3><p>Numbered invoices with client details and VAT breakdown — print them or export them as HTML.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Stock alerts</h3><p>Alert threshold per product, In stock / Low / Out badges and one-click restocking.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Search &amp; export</h3><p>Instant search, sortable columns and Excel-friendly CSV export on every table.</p></div>
       </div>
     </div>
   </section>
@@ -150,58 +150,67 @@
       </div>
       <div class="gallery">
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/storemanager-produits.jpg" data-caption="Products — Add, edit and search products" aria-label="Enlarge: Products">
+          <button type="button" data-lightbox="../assets/img/storemanager-sales.jpg" data-caption="Point of sale — Cart, live total and sales history" aria-label="Enlarge: Point of sale">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · products</span></div>
-              <img src="../assets/img/storemanager-produits.jpg" alt="StoreManager — Products" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · point of sale</span></div>
+              <img src="../assets/img/storemanager-sales.jpg" alt="StoreManager — Point of sale" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Products</strong><span>Add, edit and search products</span></figcaption>
+          <figcaption><strong>Point of sale</strong><span>Cart, live total and sales history</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/storemanager-ventes.jpg" data-caption="Sales — Sales operations" aria-label="Enlarge: Sales">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · sales</span></div>
-              <img src="../assets/img/storemanager-ventes.jpg" alt="StoreManager — Sales" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Sales</strong><span>Sales operations</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/storemanager-commandes.jpg" data-caption="Orders — Orders and statuses" aria-label="Enlarge: Orders">
+          <button type="button" data-lightbox="../assets/img/storemanager-orders.jpg" data-caption="Orders — Status workflow and filters" aria-label="Enlarge: Orders">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · orders</span></div>
-              <img src="../assets/img/storemanager-commandes.jpg" alt="StoreManager — Orders" loading="lazy" decoding="async">
+              <img src="../assets/img/storemanager-orders.jpg" alt="StoreManager — Orders" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Orders</strong><span>Orders and statuses</span></figcaption>
+          <figcaption><strong>Orders</strong><span>Status workflow and filters</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/storemanager-factures.jpg" data-caption="Invoices — Invoice generation" aria-label="Enlarge: Invoices">
+          <button type="button" data-lightbox="../assets/img/storemanager-invoices.jpg" data-caption="Invoices — Invoice preview with VAT breakdown" aria-label="Enlarge: Invoices">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · invoices</span></div>
-              <img src="../assets/img/storemanager-factures.jpg" alt="StoreManager — Invoices" loading="lazy" decoding="async">
+              <img src="../assets/img/storemanager-invoices.jpg" alt="StoreManager — Invoices" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Invoices</strong><span>Invoice generation</span></figcaption>
+          <figcaption><strong>Invoices</strong><span>Invoice preview with VAT breakdown</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/storemanager-employes.jpg" data-caption="Employees — Staff records" aria-label="Enlarge: Employees">
+          <button type="button" data-lightbox="../assets/img/storemanager-products.jpg" data-caption="Products — Stock levels, thresholds and suppliers" aria-label="Enlarge: Products">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · products</span></div>
+              <img src="../assets/img/storemanager-products.jpg" alt="StoreManager — Products" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Products</strong><span>Stock levels, thresholds and suppliers</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/storemanager-clients.jpg" data-caption="Clients — Purchases and total spent per client" aria-label="Enlarge: Clients">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · clients</span></div>
+              <img src="../assets/img/storemanager-clients.jpg" alt="StoreManager — Clients" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Clients</strong><span>Purchases and total spent per client</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/storemanager-suppliers.jpg" data-caption="Suppliers — New module in version 2.0" aria-label="Enlarge: Suppliers">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · suppliers</span></div>
+              <img src="../assets/img/storemanager-suppliers.jpg" alt="StoreManager — Suppliers" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Suppliers</strong><span>New module in version 2.0</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/storemanager-employees.jpg" data-caption="Employees — Roles and monthly payroll" aria-label="Enlarge: Employees">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · employees</span></div>
-              <img src="../assets/img/storemanager-employes.jpg" alt="StoreManager — Employees" loading="lazy" decoding="async">
+              <img src="../assets/img/storemanager-employees.jpg" alt="StoreManager — Employees" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Employees</strong><span>Staff records</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/storemanager-clients.jpg" data-caption="Clients & suppliers — Contact management" aria-label="Enlarge: Clients & suppliers">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>storemanager · clients & suppliers</span></div>
-              <img src="../assets/img/storemanager-clients.jpg" alt="StoreManager — Clients & suppliers" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Clients &amp; suppliers</strong><span>Contact management</span></figcaption>
+          <figcaption><strong>Employees</strong><span>Roles and monthly payroll</span></figcaption>
         </figure>
       </div>
     </div>
@@ -213,7 +222,7 @@
         <span class="eyebrow reveal">Stack</span>
         <h2 class="h2 split">Built <span class="serif">with</span></h2>
       </div>
-      <div class="stack-row reveal"><span class="tag">Java</span><span class="tag">Swing / JFrame</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">CRUD</span><span class="tag">Invoicing</span></div>
+      <div class="stack-row reveal"><span class="tag">Java 21</span><span class="tag">Swing</span><span class="tag">Java2D</span><span class="tag">MySQL</span><span class="tag">JDBC</span><span class="tag">Prepared statements</span><span class="tag">Transactions</span><span class="tag">CSV export</span></div>
     </div>
   </section>
 
