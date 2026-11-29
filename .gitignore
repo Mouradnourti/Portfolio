@@ -8,3 +8,6 @@ _original-backup/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Browser automation output
+.playwright-mcp/
