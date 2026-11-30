@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Opti Cloud — Back-office platform for optical stores | Mourad Nourti</title>
-  <meta name="description" content="A web platform that gives optical stores one clear place to manage their entire catalogue - from suppliers and brands to frames, lenses and contact lenses.">
+  <title>Opti Cloud — Optical store management: patients, prescriptions and workshop | Mourad Nourti</title>
+  <meta name="description" content="A web application that runs an optical store from the eye prescription to the moment the glasses are handed over - rebuilt in version 2.0 around patients, orders and a live workshop board.">
   <meta name="author" content="Mourad Nourti">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Opti Cloud — Back-office platform for optical stores | Mourad Nourti">
-  <meta property="og:description" content="A web platform that gives optical stores one clear place to manage their entire catalogue - from suppliers and brands to frames, lenses and contact lenses.">
+  <meta property="og:title" content="Opti Cloud — Optical store management: patients, prescriptions and workshop | Mourad Nourti">
+  <meta property="og:description" content="A web application that runs an optical store from the eye prescription to the moment the glasses are handed over - rebuilt in version 2.0 around patients, orders and a live workshop board.">
   <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -88,11 +88,11 @@
         <div>
           <span class="eyebrow reveal">Web application · PHP · MySQL</span>
           <h1 class="case-title split">Opti Cloud</h1>
-          <p class="lead reveal">A web platform that gives optical stores one clear place to manage their entire catalogue — from suppliers and brands to frames, lenses and contact lenses.</p>
+          <p class="lead reveal">A web application that runs an optical store from the eye prescription to the moment the glasses are handed over — rebuilt in version 2.0 around patients, orders and a live workshop board.</p>
         </div>
         <div class="case-hero__actions reveal"><a class="btn btn--ghost" href="https://github.com/Mouradnourti/opticloud" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
       </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Web application</dd></div><div><dt>Platform</dt><dd>Browser · PHP server</dd></div><div><dt>Stack</dt><dd>PHP, MySQL, HTML, CSS, JS</dd></div><div><dt>Scope</dt><dd>Dashboard + 6 modules</dd></div></dl>
+      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Web application</dd></div><div><dt>Platform</dt><dd>Browser · PHP server</dd></div><div><dt>Stack</dt><dd>PHP, MySQL, JavaScript, FPDF</dd></div><div><dt>Scope</dt><dd>11 modules · v2.0</dd></div></dl>
     </div>
   </section>
 
@@ -101,7 +101,7 @@
       <div class="case-cover__wrap">
         <div>
           <div class="frame ">
-            <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · dashboard</span></div>
+            <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · tableau de bord</span></div>
             <img src="../assets/img/opticloud-dashboard.jpg" alt="Opti Cloud — main screen" fetchpriority="high">
           </div>
         </div>
@@ -116,9 +116,9 @@
         <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
       </div>
       <div class="case-prose">
-        <div class="reveal"><h3>The brief</h3><p>Optical stores handle a large and very specific catalogue: frames, lenses and contact lenses from many brands and suppliers. Kept in spreadsheets, it becomes slow to find a product, check who supplies it or keep categories consistent.</p></div>
-        <div class="reveal"><h3>What I built</h3><p>Opti Cloud is a PHP &amp; MySQL web application that centralises the whole catalogue. A dashboard shows the key numbers at a glance and opens every module in one click. In each module, staff can add, edit, delete and search records.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>A calm sidebar layout, clear typography and colour-coded modules, so non-technical staff find their way from the first minute. Every list follows the same pattern, which makes the whole tool feel predictable.</p></div>
+        <div class="reveal"><h3>The brief</h3><p>An optician juggles a very specific catalogue, patients with their prescriptions, quotes that turn into orders, lenses ordered from laboratories and glasses waiting to be collected. The first version of Opti Cloud only listed the catalogue; the patient and prescription tables existed in the database, but no screen used them.</p></div>
+        <div class="reveal"><h3>What I built</h3><p>Version 2.0 is a full rewrite. Patients now have a complete record with their prescriptions (sphere, cylinder, axis, addition, pupillary distance) and order history. An order moves from quote to ordered, workshop, ready and delivered, with prices taken from the catalogue, discounts and insurance share, deposits and payments, and a printable quote or invoice. Stock leaves the shop when an order is confirmed and comes back if it is cancelled, all inside database transactions.</p></div>
+        <div class="reveal"><h3>Design approach</h3><p>A modern back-office design system in plain CSS — sidebar, cards, status badges and an SVG revenue chart — with no framework, and written to run on the store's existing PHP 5.2 server. One declarative engine drives every catalogue screen with instant search, sorting, CSV export and PDF lists, and every query goes through escaped parameters with CSRF-protected forms.</p></div>
       </div>
     </div>
   </section>
@@ -130,12 +130,12 @@
         <h2 class="h2 split">What it <span class="serif">does</span></h2>
       </div>
       <div class="features">
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Dashboard</h3><p>Key counts for suppliers, frames, brands, lenses and contact lenses, with shortcuts to every module.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Suppliers</h3><p>A directory of partner suppliers with their contact details, ready to search and update.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Frames</h3><p>The full frame catalogue with product details, linked to brands and categories.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Brands</h3><p>Brands associated with products, so the catalogue stays consistent.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Lenses &amp; contact lenses</h3><p>Dedicated lists for lenses and contact lenses with their specifications.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Categories</h3><p>Clear product categories that keep a growing catalogue organised.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Workshop board</h3><p>Every open order on a board — ordered, in the workshop, ready — moved along in one click, with late jobs flagged.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Patients &amp; prescriptions</h3><p>Full patient records with validated prescriptions, insurance and order history; check-up reminders.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Quotes &amp; orders</h3><p>Frame, lenses or contact lenses priced from the catalogue, with discount, insurance share and live totals.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Payments &amp; invoices</h3><p>Deposits and balance, a hand-over rule that requires full payment, and printable PDF quotes and invoices.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Safe stock</h3><p>Stock taken and returned in transactions, never below zero, with alert thresholds and a movement journal.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Live dashboard</h3><p>Monthly revenue with trend, average basket, amount to collect, a 12-month chart and best-selling brands.</p></div>
       </div>
     </div>
   </section>
@@ -150,58 +150,67 @@
       </div>
       <div class="gallery">
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/opticloud-fournisseurs.jpg" data-caption="Suppliers — Partner suppliers and contact details" aria-label="Enlarge: Suppliers">
+          <button type="button" data-lightbox="../assets/img/opticloud-atelier.jpg" data-caption="Workshop board — One-click workflow from order to hand-over" aria-label="Enlarge: Workshop board">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · suppliers</span></div>
-              <img src="../assets/img/opticloud-fournisseurs.jpg" alt="Opti Cloud — Suppliers" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · workshop board</span></div>
+              <img src="../assets/img/opticloud-atelier.jpg" alt="Opti Cloud — Workshop board" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Suppliers</strong><span>Partner suppliers and contact details</span></figcaption>
+          <figcaption><strong>Workshop board</strong><span>One-click workflow from order to hand-over</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/opticloud-montures.jpg" data-caption="Frames — Frame catalogue" aria-label="Enlarge: Frames">
+          <button type="button" data-lightbox="../assets/img/opticloud-order.jpg" data-caption="Order — Progress, totals, insurance share and payments" aria-label="Enlarge: Order">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · order</span></div>
+              <img src="../assets/img/opticloud-order.jpg" alt="Opti Cloud — Order" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Order</strong><span>Progress, totals, insurance share and payments</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/opticloud-order-form.jpg" data-caption="New order — Prescription, frame and lenses with live totals" aria-label="Enlarge: New order">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · new order</span></div>
+              <img src="../assets/img/opticloud-order-form.jpg" alt="Opti Cloud — New order" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>New order</strong><span>Prescription, frame and lenses with live totals</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/opticloud-patient.jpg" data-caption="Patient record — Prescriptions, balance and order history" aria-label="Enlarge: Patient record">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · patient record</span></div>
+              <img src="../assets/img/opticloud-patient.jpg" alt="Opti Cloud — Patient record" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Patient record</strong><span>Prescriptions, balance and order history</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/opticloud-orders.jpg" data-caption="Orders — Filter by status and period, export to CSV" aria-label="Enlarge: Orders">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · orders</span></div>
+              <img src="../assets/img/opticloud-orders.jpg" alt="Opti Cloud — Orders" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Orders</strong><span>Filter by status and period, export to CSV</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/opticloud-frames.jpg" data-caption="Frames — Prices, margin, sales and stock levels" aria-label="Enlarge: Frames">
             <div class="frame ">
               <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · frames</span></div>
-              <img src="../assets/img/opticloud-montures.jpg" alt="Opti Cloud — Frames" loading="lazy" decoding="async">
+              <img src="../assets/img/opticloud-frames.jpg" alt="Opti Cloud — Frames" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Frames</strong><span>Frame catalogue</span></figcaption>
+          <figcaption><strong>Frames</strong><span>Prices, margin, sales and stock levels</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/opticloud-marques.jpg" data-caption="Brands — Brands linked to products" aria-label="Enlarge: Brands">
+          <button type="button" data-lightbox="../assets/img/opticloud-stock.jpg" data-caption="Stock — Movements, value and items to reorder" aria-label="Enlarge: Stock">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · brands</span></div>
-              <img src="../assets/img/opticloud-marques.jpg" alt="Opti Cloud — Brands" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · stock</span></div>
+              <img src="../assets/img/opticloud-stock.jpg" alt="Opti Cloud — Stock" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Brands</strong><span>Brands linked to products</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/opticloud-verres.jpg" data-caption="Lenses — Available lenses" aria-label="Enlarge: Lenses">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · lenses</span></div>
-              <img src="../assets/img/opticloud-verres.jpg" alt="Opti Cloud — Lenses" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Lenses</strong><span>Available lenses</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/opticloud-lentilles.jpg" data-caption="Contact lenses — Contact lens details" aria-label="Enlarge: Contact lenses">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · contact lenses</span></div>
-              <img src="../assets/img/opticloud-lentilles.jpg" alt="Opti Cloud — Contact lenses" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Contact lenses</strong><span>Contact lens details</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/opticloud-categories.jpg" data-caption="Categories — Product classification" aria-label="Enlarge: Categories">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>opticloud · categories</span></div>
-              <img src="../assets/img/opticloud-categories.jpg" alt="Opti Cloud — Categories" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Categories</strong><span>Product classification</span></figcaption>
+          <figcaption><strong>Stock</strong><span>Movements, value and items to reorder</span></figcaption>
         </figure>
       </div>
     </div>
@@ -213,7 +222,7 @@
         <span class="eyebrow reveal">Stack</span>
         <h2 class="h2 split">Built <span class="serif">with</span></h2>
       </div>
-      <div class="stack-row reveal"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">CRUD</span><span class="tag">Search</span></div>
+      <div class="stack-row reveal"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">FPDF</span><span class="tag">Transactions</span><span class="tag">CSRF protection</span></div>
     </div>
   </section>
 
