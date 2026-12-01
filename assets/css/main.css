@@ -738,6 +738,8 @@ html.pt::before { background: var(--accent); }
   will-change: transform;
 }
 .case-cover .frame img { aspect-ratio: auto; object-fit: contain; }
+.demo-video { max-width: 1100px; margin-inline: auto; }
+.frame video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 844; background: #0f0f11; }
 
 .case-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 104px); }
 .case-split .h2 { margin-top: 20px; }
