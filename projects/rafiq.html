@@ -87,13 +87,13 @@
       <div class="crumbs reveal"><a href="../index.html#work"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-l"/></svg> All work</a><span>/</span><span>Rafiq</span></div>
       <div class="case-hero__top">
         <div>
-          <span class="eyebrow reveal">AI · Python · FastAPI · Claude</span>
+          <span class="eyebrow reveal">AI · Python · FastAPI · LLM</span>
           <h1 class="case-title split">Rafiq</h1>
           <p class="lead reveal">An AI customer-support assistant for online shops: a chat widget that answers customers from the shop's own help articles, checks orders by number and passes the conversation to a person when it can't help, plus a dashboard showing what customers ask.</p>
         </div>
         <div class="case-hero__actions reveal"><a class="btn btn--ghost" href="https://github.com/Mouradnourti/rafiq" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
       </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>AI web app</dd></div><div><dt>Platform</dt><dd>Any website · one script tag</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, Anthropic SDK</dd></div><div><dt>AI</dt><dd>Claude + BM25 retrieval</dd></div></dl>
+      <dl class="case-meta reveal"><div><dt>Type</dt><dd>AI web app</dd></div><div><dt>Platform</dt><dd>Any website · one script tag</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, SQLite</dd></div><div><dt>AI</dt><dd>LLM + BM25 retrieval</dd></div></dl>
     </div>
   </section>
 
@@ -119,7 +119,7 @@
       <div class="case-prose">
         <div class="reveal"><h3>The brief</h3><p>Small online shops answer the same questions all day: delivery times, returns, payment, where an order is. Customers wait for a reply, the team repeats itself, and nobody knows which questions the website fails to answer.</p></div>
         <div class="reveal"><h3>What I built</h3><p>Rafiq, demoed on a fictional Moroccan home-decor shop, is a chat widget that installs on any site with one script tag. It retrieves the relevant sections of the shop's help articles, looks up orders in the shop database, and streams the answer with its source. Customers can write in English, French or Moroccan Darija, in Arabic or Latin letters, and get the answer in their language. Follow-up questions are understood in context. When it can't help, it says so and hands the conversation to the team, whose reply appears in the same chat. The owner's dashboard shows conversations, the share answered automatically, satisfaction, and the questions that still need an article.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>Answers come from Claude (claude-opus-5-5) through the official Anthropic SDK. The whole knowledge base sits in a cached system prompt, order data is passed as data, effort is tuned low for fast replies, and refusals use Anthropic's server-side fallback. Without an API key, a local engine I wrote composes answers from the same BM25 retrieval, so the demo runs offline at no cost. 93 pytest tests cover answer quality in English and Darija, the API flows and the Claude path, the last through a stand-in client.</p></div>
+        <div class="reveal"><h3>Design approach</h3><p>Answers come from a large language model through its official SDK. The whole knowledge base sits in a cached system prompt, order data is passed as data, effort is tuned low for fast replies, and refused answers fall back to a second model on the server. Without an API key, a local engine I wrote composes answers from the same BM25 retrieval, so the demo runs offline at no cost. 93 pytest tests cover answer quality in English and Darija, the API flows and the model path, the last through a stand-in client.</p></div>
       </div>
     </div>
   </section>
@@ -135,7 +135,7 @@
         <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Order tracking</h3><p>Give an order number and get the real status, carrier, tracking number and delivery date.</p></div>
         <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Hand-over to a person</h3><p>Unsure answers offer the team; replies from the inbox appear live in the customer's chat.</p></div>
         <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Knowledge gaps</h3><p>The dashboard lists unanswered questions with a button to write the missing article.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Claude or offline</h3><p>Claude with prompt caching when a key is set; a local engine otherwise, with the same pipeline.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Online or offline</h3><p>An AI model with prompt caching when a key is set; a local engine otherwise, with the same pipeline.</p></div>
         <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Speaks Darija</h3><p>Understands Moroccan Darija in Arabic or Latin letters (ch7al, 3afak…) and answers in the same script.</p></div>
       </div>
     </div>
@@ -205,7 +205,7 @@
         <span class="eyebrow reveal">Stack</span>
         <h2 class="h2 split">Built <span class="serif">with</span></h2>
       </div>
-      <div class="stack-row reveal"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Anthropic SDK</span><span class="tag">Claude</span><span class="tag">BM25 retrieval</span><span class="tag">SQLite</span><span class="tag">Server-Sent Events</span><span class="tag">Vanilla JS</span><span class="tag">pytest</span></div>
+      <div class="stack-row reveal"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LLM API</span><span class="tag">BM25 retrieval</span><span class="tag">SQLite</span><span class="tag">Server-Sent Events</span><span class="tag">Vanilla JS</span><span class="tag">pytest</span></div>
     </div>
   </section>
 
