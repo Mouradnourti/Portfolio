@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Offline Habit Tracker — Offline-first habit and study tracker for Android and iOS, with background sync | Mourad Nourti</title>
-  <meta name="description" content="A mobile app for habits and study goals that never waits for the network. Tick habits off, keep notes, follow streaks and completion rates, on a plane or on Wi-Fi. Every change is saved on the phone first and synced to a FastAPI server, and to your other devices, when the connection returns.">
+  <title>Offline Habit Tracker — Offline-first habit and study app: habits, exams, flashcards, grades and timetable, synced in the background | Mourad Nourti</title>
+  <meta name="description" content="A mobile app for habits and studying that never waits for the network. Track habits that are ticked, counted or timed, plan for exams, review flashcards, record grades and homework, and follow your timetable, on a plane or on Wi-Fi. Everything is saved on the phone first and synced to a FastAPI server, and to your other devices, when the connection returns.">
   <meta name="author" content="Mourad Nourti">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Offline Habit Tracker — Offline-first habit and study tracker for Android and iOS, with background sync | Mourad Nourti">
-  <meta property="og:description" content="A mobile app for habits and study goals that never waits for the network. Tick habits off, keep notes, follow streaks and completion rates, on a plane or on Wi-Fi. Every change is saved on the phone first and synced to a FastAPI server, and to your other devices, when the connection returns.">
+  <meta property="og:title" content="Offline Habit Tracker — Offline-first habit and study app: habits, exams, flashcards, grades and timetable, synced in the background | Mourad Nourti">
+  <meta property="og:description" content="A mobile app for habits and studying that never waits for the network. Track habits that are ticked, counted or timed, plan for exams, review flashcards, record grades and homework, and follow your timetable, on a plane or on Wi-Fi. Everything is saved on the phone first and synced to a FastAPI server, and to your other devices, when the connection returns.">
   <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -89,11 +89,11 @@
         <div>
           <span class="eyebrow reveal">Mobile app · Flutter · FastAPI</span>
           <h1 class="case-title split">Offline Habit Tracker</h1>
-          <p class="lead reveal">A mobile app for habits and study goals that never waits for the network. Tick habits off, keep notes, follow streaks and completion rates, on a plane or on Wi-Fi. Every change is saved on the phone first and synced to a FastAPI server, and to your other devices, when the connection returns.</p>
+          <p class="lead reveal">A mobile app for habits and studying that never waits for the network. Track habits that are ticked, counted or timed, plan for exams, review flashcards, record grades and homework, and follow your timetable, on a plane or on Wi-Fi. Everything is saved on the phone first and synced to a FastAPI server, and to your other devices, when the connection returns.</p>
         </div>
         <div class="case-hero__actions reveal"><a class="btn btn--primary" href="#demo" data-magnetic="0.3">Watch the demo <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-film"/></svg></a><a class="btn btn--ghost" href="https://github.com/Mouradnourti/offline-habit-tracker" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
       </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Mobile app + API</dd></div><div><dt>Platform</dt><dd>Android · iOS</dd></div><div><dt>Stack</dt><dd>Flutter, Drift, Riverpod, FastAPI, PostgreSQL</dd></div><div><dt>Tests</dt><dd>35 app · 9 API · end-to-end</dd></div></dl>
+      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Mobile app + API</dd></div><div><dt>Platform</dt><dd>Android (Flutter)</dd></div><div><dt>Stack</dt><dd>Flutter, Drift, Riverpod, FastAPI, PostgreSQL</dd></div><div><dt>Tests</dt><dd>216 app · 27 API · end-to-end</dd></div></dl>
     </div>
   </section>
 
@@ -117,9 +117,9 @@
         <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
       </div>
       <div class="case-prose">
-        <div class="reveal"><h3>The brief</h3><p>Students and busy people track habits on the move: in the metro, in a library with bad Wi-Fi, on a plane. Most trackers either need a connection to save anything or keep data on one phone only. The goal was an app that is instant offline and still keeps every device in sync, without ever losing an edit silently.</p></div>
-        <div class="reveal"><h3>What I built</h3><p>The Flutter app keeps everything in a local SQLite database through Drift, and the interface reads only from it, so nothing waits on the network. A background sync engine pushes pending changes, then pulls what changed on the server. A chip in the app bar always shows the state: Synced, Syncing, Offline with the number of pending changes, or Local only. The FastAPI backend stores users, habits and logs in PostgreSQL through SQLAlchemy and Alembic, with JWT sign-in. For this version I ran it end to end on an Android emulator and fixed what broke: saving a note in the daily log crashed the screen, separators showed as garbled characters, and release builds still allowed plain HTTP.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>Conflicts use last-write-wins on each record, with the same rule on the server and the phone; an edit that loses is flagged, never dropped silently. The pull cursor is the server's own clock, so a phone that comes back after a week offline cannot hide its changes from other devices. Log ids are derived from the habit and the date, so two offline phones ticking the same habit on the same day make one row, not two. Pushes are idempotent, retries back off from 2 seconds to 5 minutes, and the domain logic is plain Dart, tested without Flutter.</p></div>
+        <div class="reveal"><h3>The brief</h3><p>Students track habits and revision on the move: in the metro, in a library with bad Wi-Fi, on a plane. Most trackers need a connection to save anything, keep data on one phone only, or split habits, exams and flashcards across three apps. The goal was one app that is instant offline, keeps every device in sync without ever losing an edit silently, and covers a student's week: habits, exams, cards, grades, homework and classes.</p></div>
+        <div class="reveal"><h3>What I built</h3><p>The Flutter app keeps everything in a local SQLite database through Drift, and the interface reads only from it, so nothing waits on the network. A background sync engine pushes pending changes, then pulls what changed on the server, for habits, logs, goals, flashcards, grades and classes. Five tabs organise the app: Today (habits, mood, reminders for exams and homework), Insights (completion, heatmap, study time, achievements), Goals, Study (exam planner, flashcards, Plan my day, grades, homework, timetable) and Profile. It ships in English, French and Arabic (right-to-left), with dark mode, app lock, a home-screen widget, reminders and a focus timer with ambient sounds. The FastAPI backend stores everything in PostgreSQL through SQLAlchemy and Alembic, with JWT access and refresh tokens and a rate limiter. For this update I ran the app end to end on an Android emulator and fixed what broke: signing in from the Profile tab left a blank screen, the daily progress ring counted habits not due that day so it could never fill, an hours goal added up minutes (3,953 of 150 hours), and amounts were reversed in Arabic.</p></div>
+        <div class="reveal"><h3>Design approach</h3><p>Conflicts use last-write-wins on each record, with the same rule on the server and the phone; an edit that loses is kept in a conflict screen, never dropped silently. The pull cursor is the server's own clock, so a phone that comes back after a week offline cannot hide its changes. Log ids are derived from the habit and the date, so two offline phones ticking the same habit on the same day make one row. Mood is stored as the log of a hidden system habit, so it syncs and restores with no extra table. Flashcards use a simplified SM-2 schedule, and the exam planner turns the days left and the minutes already studied into a daily target. The domain logic is plain Dart, tested without Flutter, including a three-device convergence test with random network failures.</p></div>
       </div>
     </div>
   </section>
@@ -132,11 +132,13 @@
       </div>
       <div class="features">
         <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Works offline</h3><p>Every read and write goes to the phone's database first. Airplane mode changes nothing.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Background sync</h3><p>Push then pull on app start, reconnect, pull-to-refresh or any edit, with retry and backoff.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Honest conflicts</h3><p>Last-write-wins with a server-time cursor; an overwritten edit is flagged, never silent.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Streaks and stats</h3><p>Current and best streaks, and 7- or 30-day completion rates, for daily or weekday habits.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Daily log</h3><p>Tick off any past day and add a note to each habit.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Optional account</h3><p>Fully usable without signing in; sign in once to back up and sync devices.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Background sync</h3><p>Push then pull for every record type, with retry, backoff and a conflict screen.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Flexible habits</h3><p>Ticked, counted or timed; daily, weekdays, chosen days or N times a week; streak freezes.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Study tab</h3><p>Exam planner with a daily target, spaced-repetition flashcards and Plan my day.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Grades, homework, timetable</h3><p>Averages per subject, homework by priority, and the week's classes.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Insights</h3><p>Completion rates, a 12-week heatmap, study time per day and subject, mood, achievements.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">07</span><h3>Focus timer</h3><p>Pomodoro sessions with rain, fan or noise sounds, logged as study minutes.</p></div>
+        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">08</span><h3>Three languages</h3><p>English, French and Arabic with a full right-to-left layout.</p></div>
       </div>
     </div>
   </section>
@@ -147,7 +149,7 @@
       <div class="section-head">
         <span class="eyebrow reveal">Demo</span>
         <h2 class="h2 split">See it <span class="serif">in action</span></h2>
-        <p class="reveal">A real run on an Android emulator: a habit is ticked online, airplane mode goes on, a new habit is added and ticked offline (“Offline · 2 pending”), and the changes sync as soon as the connection is back.</p>
+        <p class="reveal">A real run on an Android emulator: habits are logged, airplane mode goes on and logging continues (“Offline · 2 pending”), the changes sync when the connection is back, then a tour of Insights, Goals, flashcard review, Plan my day, grades and homework.</p>
       </div>
       <div class="demo-video reveal">
         <div class="frame">
@@ -170,49 +172,67 @@
       </div>
       <div class="gallery">
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/habit-tracker-sync.jpg" data-caption="Sync status — The chip shows Synced, Syncing, Offline or Local only" aria-label="Enlarge: Sync status">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-sync.jpg" data-caption="Offline, then synced — The chip shows the number of pending changes until they sync" aria-label="Enlarge: Offline, then synced">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · sync status</span></div>
-              <img src="../assets/img/habit-tracker-sync.jpg" alt="Offline Habit Tracker — Sync status" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · offline, then synced</span></div>
+              <img src="../assets/img/habit-tracker-sync.jpg" alt="Offline Habit Tracker — Offline, then synced" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Sync status</strong><span>The chip shows Synced, Syncing, Offline or Local only</span></figcaption>
+          <figcaption><strong>Offline, then synced</strong><span>The chip shows the number of pending changes until they sync</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/habit-tracker-stats.jpg" data-caption="Stats — Completion rates and streaks over 7 or 30 days" aria-label="Enlarge: Stats">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-stats.jpg" data-caption="Insights and habit detail — Completion, heatmap, and a month calendar with streaks" aria-label="Enlarge: Insights and habit detail">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · stats</span></div>
-              <img src="../assets/img/habit-tracker-stats.jpg" alt="Offline Habit Tracker — Stats" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · insights and habit detail</span></div>
+              <img src="../assets/img/habit-tracker-stats.jpg" alt="Offline Habit Tracker — Insights and habit detail" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Stats</strong><span>Completion rates and streaks over 7 or 30 days</span></figcaption>
+          <figcaption><strong>Insights and habit detail</strong><span>Completion, heatmap, and a month calendar with streaks</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/habit-tracker-daily-log.jpg" data-caption="Daily log — Back-fill a past day and add notes" aria-label="Enlarge: Daily log">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-flashcards.jpg" data-caption="Flashcards — Spaced repetition: Again, Hard, Good or Easy" aria-label="Enlarge: Flashcards">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · daily log</span></div>
-              <img src="../assets/img/habit-tracker-daily-log.jpg" alt="Offline Habit Tracker — Daily log" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · flashcards</span></div>
+              <img src="../assets/img/habit-tracker-flashcards.jpg" alt="Offline Habit Tracker — Flashcards" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Daily log</strong><span>Back-fill a past day and add notes</span></figcaption>
+          <figcaption><strong>Flashcards</strong><span>Spaced repetition: Again, Hard, Good or Easy</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/habit-tracker-new-habit.jpg" data-caption="New habit — Every day or weekdays, eight colours" aria-label="Enlarge: New habit">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-planner.jpg" data-caption="Plan my day and timetable — Study blocks fitted around the day's classes" aria-label="Enlarge: Plan my day and timetable">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · new habit</span></div>
-              <img src="../assets/img/habit-tracker-new-habit.jpg" alt="Offline Habit Tracker — New habit" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · plan my day and timetable</span></div>
+              <img src="../assets/img/habit-tracker-planner.jpg" alt="Offline Habit Tracker — Plan my day and timetable" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>New habit</strong><span>Every day or weekdays, eight colours</span></figcaption>
+          <figcaption><strong>Plan my day and timetable</strong><span>Study blocks fitted around the day's classes</span></figcaption>
         </figure>
         <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/habit-tracker-onboarding.jpg" data-caption="Onboarding — Explains offline use; sign-in is optional" aria-label="Enlarge: Onboarding">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-grades.jpg" data-caption="Grades and homework — Averages per subject; homework with due dates and priorities" aria-label="Enlarge: Grades and homework">
             <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · onboarding</span></div>
-              <img src="../assets/img/habit-tracker-onboarding.jpg" alt="Offline Habit Tracker — Onboarding" loading="lazy" decoding="async">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · grades and homework</span></div>
+              <img src="../assets/img/habit-tracker-grades.jpg" alt="Offline Habit Tracker — Grades and homework" loading="lazy" decoding="async">
             </div>
           </button>
-          <figcaption><strong>Onboarding</strong><span>Explains offline use; sign-in is optional</span></figcaption>
+          <figcaption><strong>Grades and homework</strong><span>Averages per subject; homework with due dates and priorities</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-goals.jpg" data-caption="Goals and achievements — Goals filled from habits; 16 achievements" aria-label="Enlarge: Goals and achievements">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · goals and achievements</span></div>
+              <img src="../assets/img/habit-tracker-goals.jpg" alt="Offline Habit Tracker — Goals and achievements" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Goals and achievements</strong><span>Goals filled from habits; 16 achievements</span></figcaption>
+        </figure>
+        <figure class=" reveal">
+          <button type="button" data-lightbox="../assets/img/habit-tracker-focus.jpg" data-caption="Focus timer and Arabic — Pomodoro with ambient sounds; right-to-left layout" aria-label="Enlarge: Focus timer and Arabic">
+            <div class="frame ">
+              <div class="frame__bar"><i></i><i></i><i></i><span>habit-tracker · focus timer and arabic</span></div>
+              <img src="../assets/img/habit-tracker-focus.jpg" alt="Offline Habit Tracker — Focus timer and Arabic" loading="lazy" decoding="async">
+            </div>
+          </button>
+          <figcaption><strong>Focus timer and Arabic</strong><span>Pomodoro with ambient sounds; right-to-left layout</span></figcaption>
         </figure>
       </div>
     </div>
@@ -224,7 +244,7 @@
         <span class="eyebrow reveal">Stack</span>
         <h2 class="h2 split">Built <span class="serif">with</span></h2>
       </div>
-      <div class="stack-row reveal"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Drift (SQLite)</span><span class="tag">Riverpod</span><span class="tag">connectivity_plus</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">pytest</span></div>
+      <div class="stack-row reveal"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Drift (SQLite)</span><span class="tag">Riverpod</span><span class="tag">connectivity_plus</span><span class="tag">local_auth</span><span class="tag">home_widget</span><span class="tag">audioplayers</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">pytest</span></div>
     </div>
   </section>
 
