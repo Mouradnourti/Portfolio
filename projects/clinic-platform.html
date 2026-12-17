@@ -1,270 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" data-page="case">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clinic Platform — Booking website, staff dashboard and encrypted patient records for a small practice | Mourad Nourti</title>
-  <meta name="description" content="A practice management platform for independent doctors and small clinics. Patients request an appointment on the public website; the team approves it in a private dashboard that also holds patient records, prescriptions and billing. It keeps records and schedules only: it gives no medical advice.">
+  <title>Clinic Platform | Mourad Nourti</title>
+  <meta name="description" content="Online booking for patients, and a private dashboard for the doctor and front desk.">
   <meta name="author" content="Mourad Nourti">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://mouradnourti.github.io/Portfolio/projects/clinic-platform.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Clinic Platform — Booking website, staff dashboard and encrypted patient records for a small practice | Mourad Nourti">
-  <meta property="og:description" content="A practice management platform for independent doctors and small clinics. Patients request an appointment on the public website; the team approves it in a private dashboard that also holds patient records, prescriptions and billing. It keeps records and schedules only: it gives no medical advice.">
-  <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Clinic Platform | Mourad Nourti">
+  <meta property="og:description" content="Online booking for patients, and a private dashboard for the doctor and front desk.">
+  <meta property="og:image" content="https://mouradnourti.github.io/Portfolio/assets/img/mourad-nourti.jpg">
+  <link rel="icon" href="../assets/favicon.svg?v=bfca4789" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script>
-    (function(){var d=document.documentElement;d.classList.add("js");
-    try{if(sessionStorage.getItem("mn-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pt");
-    else if(d.getAttribute("data-page")==="home"&&!sessionStorage.getItem("mn-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("loading");}catch(e){}
-    setTimeout(function(){d.classList.remove("loading","pt");d.classList.add("ready")},4000);})();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css?v=bfca4789">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
-  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
-  <symbol id="i-film" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
-</svg>
-<header class="nav" id="top">
-  <div class="container nav__inner">
-    <a class="brand" href="../index.html" aria-label="Mourad Nourti — home">
-      <span class="brand__mark">m</span>
-      <span class="brand__name">Mourad Nourti</span>
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-        <a href="../index.html#work">Work</a>
-        <a href="../index.html#services">Services</a>
-        <a href="../index.html#process">Process</a>
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#faq">FAQ</a>
-    </nav>
-    <div class="nav__cta">
-      <a class="btn btn--primary btn--sm" href="../index.html#contact" data-magnetic="0.25">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="icon icon--stroke icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
-        <svg class="icon icon--stroke icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="../index.html">Mourad Nourti</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../projects.html" aria-current="page">Projects</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
 </header>
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <ul>
-      <li><a href="../index.html#work" style="--mi:0">Work<span>01</span></a></li>
-      <li><a href="../index.html#services" style="--mi:1">Services<span>02</span></a></li>
-      <li><a href="../index.html#process" style="--mi:2">Process<span>03</span></a></li>
-      <li><a href="../index.html#about" style="--mi:3">About<span>04</span></a></li>
-      <li><a href="../index.html#faq" style="--mi:4">FAQ<span>05</span></a></li>
-      <li><a href="../index.html#contact" style="--mi:5">Contact<span>06</span></a></li>
-    </ul>
-  </nav>
-  <a class="btn btn--primary" href="../index.html#contact">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-</div>
+<main id="main">
+<section class="wrap page-head">
+  <p class="back"><a href="../projects.html">All projects</a></p>
+  <h1>Clinic Platform</h1>
+  <p class="big">A practice management platform for independent doctors and small clinics. Patients request an appointment on the public website; the team approves it in a private dashboard that also holds patient records, prescriptions and billing. It keeps records and schedules only: it gives no medical advice.</p>
+  <p class="actions"><a class="btn" href="https://github.com/Mouradnourti/clinic-platform" target="_blank" rel="noopener">Source code on GitHub</a></p>
+</section>
+<div class="wrap"><figure class="media" id="demo">
+    <video controls muted playsinline preload="none" poster="../assets/img/clinic-platform-demo-poster.jpg" aria-label="Demo of Clinic Platform">
+      <source src="../assets/video/clinic-platform-demo.mp4" type="video/mp4">
+      <a href="../assets/video/clinic-platform-demo.mp4">Download the video</a>
+    </video>
+    <figcaption>A real local run with an invented practice: a patient books online, the front desk registers them and approves the request, the doctor writes a prescription, an invoice is marked paid and the dashboard switches to French.</figcaption>
+  </figure></div>
 
-<main id="main" class="case" style="--tint:#1fa8ad">
-  <section class="case-hero">
-    <div class="container">
-      <div class="crumbs reveal"><a href="../index.html#work"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-l"/></svg> All work</a><span>/</span><span>Clinic Platform</span></div>
-      <div class="case-hero__top">
-        <div>
-          <span class="eyebrow reveal">Web platform · Healthcare · Angular · FastAPI · PostgreSQL</span>
-          <h1 class="case-title split">Clinic Platform</h1>
-          <p class="lead reveal">A practice management platform for independent doctors and small clinics. Patients request an appointment on the public website; the team approves it in a private dashboard that also holds patient records, prescriptions and billing. It keeps records and schedules only: it gives no medical advice.</p>
-        </div>
-        <div class="case-hero__actions reveal"><a class="btn btn--primary" href="#demo" data-magnetic="0.3">Watch the demo <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-film"/></svg></a><a class="btn btn--ghost" href="https://github.com/Mouradnourti/clinic-platform" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
-      </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Website + staff dashboard</dd></div><div><dt>Platform</dt><dd>Web · self-hosted</dd></div><div><dt>Stack</dt><dd>Angular, FastAPI, PostgreSQL</dd></div><div><dt>Tests</dt><dd>221 automated tests</dd></div></dl>
-    </div>
-  </section>
-
-  <section class="case-cover">
-    <div class="container">
-      <div class="case-cover__wrap">
-        <div>
-          <div class="frame ">
-            <div class="frame__bar"><i></i><i></i><i></i><span>clinic platform · calendar</span></div>
-            <img src="../assets/img/clinic-platform-calendar.jpg" alt="Clinic Platform — main screen" fetchpriority="high">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container case-split">
-      <div>
-        <span class="eyebrow reveal">Overview</span>
-        <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
-      </div>
-      <div class="case-prose">
-        <div class="reveal"><h3>The brief</h3><p>A small practice runs on phone calls, a paper diary and folders. Patients can only book during opening hours, two people can be given the same time, and medical notes sit where anyone at the desk can read them. The tool had to make booking easy for patients while treating every request from the internet as untrusted and keeping medical data visible only to those who need it.</p></div>
-        <div class="reveal"><h3>What I built</h3><p>Three parts work together. The public website presents the practice, with services, fees, opening hours and a 3D tooth visitors can turn, and shows the times that are really free. A booking stays a request, holding its time for up to 48 hours, until someone at the practice approves it and links it to a patient. The staff dashboard has a week calendar, patient search, visits, medical records, documents, prescriptions with PDF download, and invoices with a revenue report, in English or French. Doctors, admins and front desk each see a different version of the same patient: the front desk gets contact details, visit dates and billing, and no medical notes unless a doctor allows it.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>An Angular 22 dashboard and a server-rendered Jinja website share one FastAPI backend, on PostgreSQL. Protection is enforced in the database, not only in the code: the public side uses its own database role that cannot read any patient or appointment table, overlapping appointments are refused by a constraint, and patient records cannot be deleted. Medical notes, prescriptions and documents are encrypted with AES-256-GCM before they are stored, and an audit log records who read or changed what. Issued prescriptions are never edited, only cancelled and reissued. 221 tests cover it, with the backend tested on a real PostgreSQL. It is a working build, not yet used with real patients: the README lists what must come first, such as HTTPS, backups and two-factor login.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Key features</span>
-        <h2 class="h2 split">What it <span class="serif">does</span></h2>
-      </div>
-      <div class="features">
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>Online booking</h3><p>Patients pick a time that is really free and leave three details, without an account.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Approval first</h3><p>Each request waits for the practice, which links it to a patient or registers a new one.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>No double booking</h3><p>The database itself refuses two overlapping appointments for the same doctor.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Role-based records</h3><p>Doctor, admin and front desk each see only what their work needs.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Encrypted and audited</h3><p>Medical data is encrypted before storage, and every view or change is logged.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Prescriptions and invoices</h3><p>Printable prescriptions that cannot be altered, and payments with a revenue report.</p></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section" id="demo">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Demo</span>
-        <h2 class="h2 split">See it <span class="serif">in action</span></h2>
-        <p class="reveal">A real local run with an invented practice: a patient books online, the front desk registers them and approves the request, the doctor writes a prescription, an invoice is marked paid and the dashboard switches to French.</p>
-      </div>
-      <div class="demo-video reveal">
-        <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · demo</span></div>
-          <video controls muted playsinline preload="none" poster="../assets/img/clinic-platform-demo-poster.jpg">
-            <source src="../assets/video/clinic-platform-demo.mp4" type="video/mp4">
-            Your browser can't play this video. <a href="../assets/video/clinic-platform-demo.mp4">Download it</a>.
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Screens</span>
-        <h2 class="h2 split">A closer <span class="serif">look</span></h2>
-        <p class="reveal">Click any screen to view it full size.</p>
-      </div>
-      <div class="gallery">
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/clinic-platform-home.jpg" data-caption="Public website — An invented practice, with a 3D tooth and next available days" aria-label="Enlarge: Public website">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · public website</span></div>
-              <img src="../assets/img/clinic-platform-home.jpg" alt="Clinic Platform — Public website" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Public website</strong><span>An invented practice, with a 3D tooth and next available days</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/clinic-platform-book.jpg" data-caption="Online booking — Free times for the chosen day, then three details" aria-label="Enlarge: Online booking">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · online booking</span></div>
-              <img src="../assets/img/clinic-platform-book.jpg" alt="Clinic Platform — Online booking" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Online booking</strong><span>Free times for the chosen day, then three details</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/clinic-platform-frontdesk.jpg" data-caption="Front desk view — Contact details, visits and billing, without medical notes" aria-label="Enlarge: Front desk view">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · front desk view</span></div>
-              <img src="../assets/img/clinic-platform-frontdesk.jpg" alt="Clinic Platform — Front desk view" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Front desk view</strong><span>Contact details, visits and billing, without medical notes</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/clinic-platform-patient.jpg" data-caption="Doctor view — The same patient, with medical record and documents" aria-label="Enlarge: Doctor view">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · doctor view</span></div>
-              <img src="../assets/img/clinic-platform-patient.jpg" alt="Clinic Platform — Doctor view" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Doctor view</strong><span>The same patient, with medical record and documents</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/clinic-platform-prescription.jpg" data-caption="Visit and prescriptions — Notes, issued prescriptions and PDF download" aria-label="Enlarge: Visit and prescriptions">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · visit and prescriptions</span></div>
-              <img src="../assets/img/clinic-platform-prescription.jpg" alt="Clinic Platform — Visit and prescriptions" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Visit and prescriptions</strong><span>Notes, issued prescriptions and PDF download</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/clinic-platform-billing.jpg" data-caption="Billing — Received, unpaid and payment methods for a period" aria-label="Enlarge: Billing">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>clinic-platform · billing</span></div>
-              <img src="../assets/img/clinic-platform-billing.jpg" alt="Clinic Platform — Billing" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Billing</strong><span>Received, unpaid and payment methods for a period</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Stack</span>
-        <h2 class="h2 split">Built <span class="serif">with</span></h2>
-      </div>
-      <div class="stack-row reveal"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">PostgreSQL</span><span class="tag">Jinja2</span><span class="tag">AES-256-GCM</span><span class="tag">JWT</span><span class="tag">Argon2</span><span class="tag">ReportLab</span><span class="tag">pytest</span><span class="tag">Vitest</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <a class="next-project reveal" href="rentflow.html" style="--next-tint:#3fbf8a" data-cursor="Next">
-        <div class="next-project__label"><span class="eyebrow">Next project</span><span class="next-project__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></div>
-        <p class="next-project__title">RentFlow</p>
-        <p class="next-project__sub">Car rental website and agency workspace</p>
-      </a>
-      <div class="cta-band reveal">
-        <p class="h3">Need something like this for your business?</p>
-        <a class="btn" href="../index.html#contact" data-magnetic="0.3">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="footer">
-  <div class="container footer__inner">
-    <p>&copy; <span data-year>2026</span> Mourad Nourti &middot; Web &amp; software developer</p>
-    <div class="socials">
-        <a href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-        <a href="https://github.com/Mouradnourti" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a href="https://www.instagram.com/morad_norti/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-        <a href="https://x.com/mourad_nourti" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-x"/></svg></a>
-      </div>
-    <a class="to-top" href="#top">Back to top <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+<section class="wrap block split">
+  <dl class="facts"><div><dt>Type</dt><dd>Website + staff dashboard</dd></div><div><dt>Platform</dt><dd>Web, self-hosted</dd></div><div><dt>Tests</dt><dd>221 automated tests</dd></div><div><dt>Built with</dt><dd>Angular, TypeScript, Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Jinja2, AES-256-GCM, JWT, Argon2, ReportLab, pytest, Vitest</dd></div></dl>
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>A small practice runs on phone calls, a paper diary and folders. Patients can only book during opening hours, two people can be given the same time, and medical notes sit where anyone at the desk can read them. The tool had to make booking easy for patients while treating every request from the internet as untrusted and keeping medical data visible only to those who need it.</p>
+    <h2>What I built</h2>
+    <p>Three parts work together. The public website presents the practice, with services, fees, opening hours and a 3D tooth visitors can turn, and shows the times that are really free. A booking stays a request, holding its time for up to 48 hours, until someone at the practice approves it and links it to a patient. The staff dashboard has a week calendar, patient search, visits, medical records, documents, prescriptions with PDF download, and invoices with a revenue report, in English or French. Doctors, admins and front desk each see a different version of the same patient: the front desk gets contact details, visit dates and billing, and no medical notes unless a doctor allows it.</p>
+    <h2>How it's built</h2>
+    <p>An Angular 22 dashboard and a server-rendered Jinja website share one FastAPI backend, on PostgreSQL. Protection is enforced in the database, not only in the code: the public side uses its own database role that cannot read any patient or appointment table, overlapping appointments are refused by a constraint, and patient records cannot be deleted. Medical notes, prescriptions and documents are encrypted with AES-256-GCM before they are stored, and an audit log records who read or changed what. Issued prescriptions are never edited, only cancelled and reissued. 221 tests cover it, with the backend tested on a real PostgreSQL. It is a working build, not yet used with real patients: the README lists what must come first, such as HTTPS, backups and two-factor login.</p>
   </div>
-  <p class="wordmark" aria-hidden="true"><span>Mourad <span class="serif">Nourti</span></span></p>
+</section>
+
+<section class="wrap block split">
+  <h2>Main features</h2>
+  <dl class="plain">
+      <div><dt>Online booking</dt><dd>Patients pick a time that is really free and leave three details, without an account.</dd></div>
+      <div><dt>Approval first</dt><dd>Each request waits for the practice, which links it to a patient or registers a new one.</dd></div>
+      <div><dt>No double booking</dt><dd>The database itself refuses two overlapping appointments for the same doctor.</dd></div>
+      <div><dt>Role-based records</dt><dd>Doctor, admin and front desk each see only what their work needs.</dd></div>
+      <div><dt>Encrypted and audited</dt><dd>Medical data is encrypted before storage, and every view or change is logged.</dd></div>
+      <div><dt>Prescriptions and invoices</dt><dd>Printable prescriptions that cannot be altered, and payments with a revenue report.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap block">
+  <h2>Screens</h2>
+  <div class="shots">
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-home.jpg" aria-label="Enlarge: Public website"><img src="../assets/img/clinic-platform-home.jpg" alt="Clinic Platform: Public website" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Public website.</strong> An invented practice, with a 3D tooth and next available days</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-book.jpg" aria-label="Enlarge: Online booking"><img src="../assets/img/clinic-platform-book.jpg" alt="Clinic Platform: Online booking" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Online booking.</strong> Free times for the chosen day, then three details</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-calendar.jpg" aria-label="Enlarge: Week calendar"><img src="../assets/img/clinic-platform-calendar.jpg" alt="Clinic Platform: Week calendar" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Week calendar.</strong> An online request opened for approval</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-frontdesk.jpg" aria-label="Enlarge: Front desk view"><img src="../assets/img/clinic-platform-frontdesk.jpg" alt="Clinic Platform: Front desk view" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Front desk view.</strong> Contact details, visits and billing, without medical notes</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-patient.jpg" aria-label="Enlarge: Doctor view"><img src="../assets/img/clinic-platform-patient.jpg" alt="Clinic Platform: Doctor view" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Doctor view.</strong> The same patient, with medical record and documents</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-prescription.jpg" aria-label="Enlarge: Visit and prescriptions"><img src="../assets/img/clinic-platform-prescription.jpg" alt="Clinic Platform: Visit and prescriptions" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Visit and prescriptions.</strong> Notes, issued prescriptions and PDF download</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/clinic-platform-billing.jpg" aria-label="Enlarge: Billing"><img src="../assets/img/clinic-platform-billing.jpg" alt="Clinic Platform: Billing" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Billing.</strong> Received, unpaid and payment methods for a period</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap next">
+  <a href="rentflow.html"><span>Next project</span><strong>RentFlow</strong></a>
+  <a href="../index.html#contact"><span>Need something similar?</span><strong>Contact me</strong></a>
+</section>
+</main>
+<footer class="foot wrap">
+  <p>© <span data-year>2026</span> Mourad Nourti</p>
+  <p class="foot__links"><a href="https://github.com/Mouradnourti" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/morad_norti/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/mourad_nourti" target="_blank" rel="noopener">X</a></p>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v=bfca4789" defer></script>
 </body>
 </html>

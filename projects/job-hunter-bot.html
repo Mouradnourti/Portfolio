@@ -1,270 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" data-page="case">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Job Hunter Bot — Collects internships and jobs from 20 sources, scores them against your searches and sends a daily digest | Mourad Nourti</title>
-  <meta name="description" content="A job-search assistant for students and junior developers. It collects internships and jobs from 20 sources, removes the duplicates, scores every job against the user's saved searches, sends the best new ones each morning on Telegram and by email, and follows each application on a board, from saved to offer.">
+  <title>Job Hunter Bot | Mourad Nourti</title>
+  <meta name="description" content="Gathers internships and jobs from 20 sources and sends the best ones every morning.">
   <meta name="author" content="Mourad Nourti">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://mouradnourti.github.io/Portfolio/projects/job-hunter-bot.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Job Hunter Bot — Collects internships and jobs from 20 sources, scores them against your searches and sends a daily digest | Mourad Nourti">
-  <meta property="og:description" content="A job-search assistant for students and junior developers. It collects internships and jobs from 20 sources, removes the duplicates, scores every job against the user's saved searches, sends the best new ones each morning on Telegram and by email, and follows each application on a board, from saved to offer.">
-  <meta property="og:image" content="../assets/img/mourad-nourti.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Job Hunter Bot | Mourad Nourti">
+  <meta property="og:description" content="Gathers internships and jobs from 20 sources and sends the best ones every morning.">
+  <meta property="og:image" content="https://mouradnourti.github.io/Portfolio/assets/img/mourad-nourti.jpg">
+  <link rel="icon" href="../assets/favicon.svg?v=bfca4789" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script>
-    (function(){var d=document.documentElement;d.classList.add("js");
-    try{if(sessionStorage.getItem("mn-curtain")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pt");
-    else if(d.getAttribute("data-page")==="home"&&!sessionStorage.getItem("mn-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("loading");}catch(e){}
-    setTimeout(function(){d.classList.remove("loading","pt");d.classList.add("ready")},4000);})();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css?v=bfca4789">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
-  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
-  <symbol id="i-film" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
-</svg>
-<header class="nav" id="top">
-  <div class="container nav__inner">
-    <a class="brand" href="../index.html" aria-label="Mourad Nourti — home">
-      <span class="brand__mark">m</span>
-      <span class="brand__name">Mourad Nourti</span>
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-        <a href="../index.html#work">Work</a>
-        <a href="../index.html#services">Services</a>
-        <a href="../index.html#process">Process</a>
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#faq">FAQ</a>
-    </nav>
-    <div class="nav__cta">
-      <a class="btn btn--primary btn--sm" href="../index.html#contact" data-magnetic="0.25">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="icon icon--stroke icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
-        <svg class="icon icon--stroke icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="name" href="../index.html">Mourad Nourti</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="../projects.html" aria-current="page">Projects</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav>
 </header>
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <ul>
-      <li><a href="../index.html#work" style="--mi:0">Work<span>01</span></a></li>
-      <li><a href="../index.html#services" style="--mi:1">Services<span>02</span></a></li>
-      <li><a href="../index.html#process" style="--mi:2">Process<span>03</span></a></li>
-      <li><a href="../index.html#about" style="--mi:3">About<span>04</span></a></li>
-      <li><a href="../index.html#faq" style="--mi:4">FAQ<span>05</span></a></li>
-      <li><a href="../index.html#contact" style="--mi:5">Contact<span>06</span></a></li>
-    </ul>
-  </nav>
-  <a class="btn btn--primary" href="../index.html#contact">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-</div>
+<main id="main">
+<section class="wrap page-head">
+  <p class="back"><a href="../projects.html">All projects</a></p>
+  <h1>Job Hunter Bot</h1>
+  <p class="big">A job-search assistant for students and junior developers. It collects internships and jobs from 20 sources, removes the duplicates, scores every job against the user's saved searches, sends the best new ones each morning on Telegram and by email, and follows each application on a board, from saved to offer.</p>
+  <p class="actions"><a class="btn" href="https://github.com/Mouradnourti/job-hunter-bot" target="_blank" rel="noopener">Source code on GitHub</a></p>
+</section>
+<div class="wrap"><figure class="media" id="demo">
+    <video controls muted playsinline preload="none" poster="../assets/img/job-hunter-bot-demo-poster.jpg" aria-label="Demo of Job Hunter Bot">
+      <source src="../assets/video/job-hunter-bot-demo.mp4" type="video/mp4">
+      <a href="../assets/video/job-hunter-bot-demo.mp4">Download the video</a>
+    </video>
+    <figcaption>A real local run: the feed with jobs collected that day, a Morocco filter, a job saved to the board and dragged to Applied, a new saved search, a job added from its link and the digest settings.</figcaption>
+  </figure></div>
 
-<main id="main" class="case" style="--tint:#2f6fdf">
-  <section class="case-hero">
-    <div class="container">
-      <div class="crumbs reveal"><a href="../index.html#work"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-l"/></svg> All work</a><span>/</span><span>Job Hunter Bot</span></div>
-      <div class="case-hero__top">
-        <div>
-          <span class="eyebrow reveal">Web app · Automation · FastAPI · HTMX · PostgreSQL</span>
-          <h1 class="case-title split">Job Hunter Bot</h1>
-          <p class="lead reveal">A job-search assistant for students and junior developers. It collects internships and jobs from 20 sources, removes the duplicates, scores every job against the user's saved searches, sends the best new ones each morning on Telegram and by email, and follows each application on a board, from saved to offer.</p>
-        </div>
-        <div class="case-hero__actions reveal"><a class="btn btn--primary" href="#demo" data-magnetic="0.3">Watch the demo <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-film"/></svg></a><a class="btn btn--ghost" href="https://github.com/Mouradnourti/job-hunter-bot" target="_blank" rel="noopener" data-magnetic="0.3"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a></div>
-      </div>
-      <dl class="case-meta reveal"><div><dt>Type</dt><dd>Multi-user web app</dd></div><div><dt>Platform</dt><dd>Web · Docker</dd></div><div><dt>Stack</dt><dd>FastAPI, HTMX, PostgreSQL</dd></div><div><dt>Tests</dt><dd>294 tests · 96 % coverage</dd></div></dl>
-    </div>
-  </section>
-
-  <section class="case-cover">
-    <div class="container">
-      <div class="case-cover__wrap">
-        <div>
-          <div class="frame ">
-            <div class="frame__bar"><i></i><i></i><i></i><span>job hunter bot · feed</span></div>
-            <img src="../assets/img/job-hunter-bot-feed.jpg" alt="Job Hunter Bot — main screen" fetchpriority="high">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container case-split">
-      <div>
-        <span class="eyebrow reveal">Overview</span>
-        <h2 class="h2 split">The problem &amp; <span class="serif">the solution</span></h2>
-      </div>
-      <div class="case-prose">
-        <div class="reveal"><h3>The brief</h3><p>Looking for an internship means checking a dozen sites every day: international job boards, remote-work feeds, Moroccan job sites, public-sector competitions, company career pages. The same offer appears three times under slightly different titles, the good ones disappear in a few days, and applications end up scattered across emails and notes.</p></div>
-        <div class="reveal"><h3>What I built</h3><p>Job Hunter Bot does the checking. A collector reads 20 sources on a schedule: official APIs (Arbeitnow, RemoteOK, Remotive, Himalayas, Adzuna, Jooble, France Travail), public feeds (We Work Remotely, Jobicy, Working Nomads, Real Work From Anywhere, Hacker News “Who is hiring?”), Moroccan sites (stagiaires.ma, Dreamjob.ma, MarocEmploi, Jawb.ma, Wadifa Info, two banks’ careers feeds) and employer boards on Greenhouse, Lever and Ashby. Every job is cleaned into one format, its country, city, type and language are detected, and duplicates are merged with fuzzy matching that never confuses “Intern” with “Senior”. Each user’s saved searches give every job a score out of 100; the feed shows matches first, with filters, save and hide. A daily digest goes out at the time the user picks, in their time zone, on Telegram and email, and never repeats a job. The Kanban board tracks applications with notes, dates, follow-up reminders and CSV export, and any posting can be added from its link. For this version I fixed a bug that made every page fail with “database is locked” while a collection was running.</p></div>
-        <div class="reveal"><h3>Design approach</h3><p>FastAPI with async SQLAlchemy 2 and Alembic, on PostgreSQL in production and SQLite on a laptop. The pages are server-rendered with Jinja and HTMX, with Alpine and SortableJS for the board, so there is no JavaScript build. Each source is one small plugin behind a shared HTTP client that respects robots.txt, throttles per host and retries with backoff; a source that refuses access is left alone for a day. APScheduler runs collection, digests and reminders inside the app, with a database lock so a second instance never sends twice. Security covers argon2 passwords, rotating refresh tokens, CSRF, a content security policy, rate limits and an SSRF guard on Add by URL. There is no scraping of sites that forbid it, and no guessing of recruiters’ contact details. 294 tests run against recorded API responses, with 96 % coverage.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Key features</span>
-        <h2 class="h2 split">What it <span class="serif">does</span></h2>
-      </div>
-      <div class="features">
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">01</span><h3>20 job sources</h3><p>Official APIs, public feeds, Moroccan job sites and employer career boards, one plugin each.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">02</span><h3>Duplicates merged</h3><p>Exact and fuzzy matching across sources, keeping every apply link.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">03</span><h3>Scored for you</h3><p>Each job gets a score out of 100 against your saved searches, title counting more.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.00s"><span class="feature__num">04</span><h3>Daily digest</h3><p>The best new jobs at your chosen time, on Telegram and email, never sent twice.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.06s"><span class="feature__num">05</span><h3>Application board</h3><p>Saved, applied, interview, offer, rejected, with notes, follow-ups and reminders.</p></div>
-        <div class="feature reveal" data-spotlight style="--d:0.12s"><span class="feature__num">06</span><h3>Add by URL</h3><p>Paste any posting link; it reads what the page publishes for machines, after checking robots.txt.</p></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section" id="demo">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Demo</span>
-        <h2 class="h2 split">See it <span class="serif">in action</span></h2>
-        <p class="reveal">A real local run: the feed with jobs collected that day, a Morocco filter, a job saved to the board and dragged to Applied, a new saved search, a job added from its link and the digest settings.</p>
-      </div>
-      <div class="demo-video reveal">
-        <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · demo</span></div>
-          <video controls muted playsinline preload="none" poster="../assets/img/job-hunter-bot-demo-poster.jpg">
-            <source src="../assets/video/job-hunter-bot-demo.mp4" type="video/mp4">
-            Your browser can't play this video. <a href="../assets/video/job-hunter-bot-demo.mp4">Download it</a>.
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Screens</span>
-        <h2 class="h2 split">A closer <span class="serif">look</span></h2>
-        <p class="reveal">Click any screen to view it full size.</p>
-      </div>
-      <div class="gallery">
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/job-hunter-bot-feed-ma.jpg" data-caption="Jobs in Morocco — Internships from stagiaires.ma, scored against your searches" aria-label="Enlarge: Jobs in Morocco">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · jobs in morocco</span></div>
-              <img src="../assets/img/job-hunter-bot-feed-ma.jpg" alt="Job Hunter Bot — Jobs in Morocco" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Jobs in Morocco</strong><span>Internships from stagiaires.ma, scored against your searches</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/job-hunter-bot-details.jpg" data-caption="Job details — The full posting, its source and every link to apply" aria-label="Enlarge: Job details">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · job details</span></div>
-              <img src="../assets/img/job-hunter-bot-details.jpg" alt="Job Hunter Bot — Job details" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Job details</strong><span>The full posting, its source and every link to apply</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/job-hunter-bot-board.jpg" data-caption="Application board — Saved, applied, interview, offer, rejected, by drag and drop" aria-label="Enlarge: Application board">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · application board</span></div>
-              <img src="../assets/img/job-hunter-bot-board.jpg" alt="Job Hunter Bot — Application board" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Application board</strong><span>Saved, applied, interview, offer, rejected, by drag and drop</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/job-hunter-bot-searches.jpg" data-caption="Saved searches — Keywords, exclusions, countries, job types and languages" aria-label="Enlarge: Saved searches">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · saved searches</span></div>
-              <img src="../assets/img/job-hunter-bot-searches.jpg" alt="Job Hunter Bot — Saved searches" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Saved searches</strong><span>Keywords, exclusions, countries, job types and languages</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/job-hunter-bot-import.jpg" data-caption="Add by URL — Title, company and description read from a posting link" aria-label="Enlarge: Add by URL">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · add by url</span></div>
-              <img src="../assets/img/job-hunter-bot-import.jpg" alt="Job Hunter Bot — Add by URL" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Add by URL</strong><span>Title, company and description read from a posting link</span></figcaption>
-        </figure>
-        <figure class=" reveal">
-          <button type="button" data-lightbox="../assets/img/job-hunter-bot-settings.jpg" data-caption="Daily digest — Time zone, sending time, Telegram and email" aria-label="Enlarge: Daily digest">
-            <div class="frame ">
-              <div class="frame__bar"><i></i><i></i><i></i><span>job-hunter-bot · daily digest</span></div>
-              <img src="../assets/img/job-hunter-bot-settings.jpg" alt="Job Hunter Bot — Daily digest" loading="lazy" decoding="async">
-            </div>
-          </button>
-          <figcaption><strong>Daily digest</strong><span>Time zone, sending time, Telegram and email</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Stack</span>
-        <h2 class="h2 split">Built <span class="serif">with</span></h2>
-      </div>
-      <div class="stack-row reveal"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">PostgreSQL</span><span class="tag">HTMX</span><span class="tag">Alpine.js</span><span class="tag">Tailwind CSS</span><span class="tag">APScheduler</span><span class="tag">rapidfuzz</span><span class="tag">Telegram Bot API</span><span class="tag">Docker</span><span class="tag">pytest</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <a class="next-project reveal" href="clinic-platform.html" style="--next-tint:#1fa8ad" data-cursor="Next">
-        <div class="next-project__label"><span class="eyebrow">Next project</span><span class="next-project__arrow"><svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></div>
-        <p class="next-project__title">Clinic Platform</p>
-        <p class="next-project__sub">Booking website, staff dashboard and encrypted patient records for a small practice</p>
-      </a>
-      <div class="cta-band reveal">
-        <p class="h3">Need something like this for your business?</p>
-        <a class="btn" href="../index.html#contact" data-magnetic="0.3">Start a project <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="footer">
-  <div class="container footer__inner">
-    <p>&copy; <span data-year>2026</span> Mourad Nourti &middot; Web &amp; software developer</p>
-    <div class="socials">
-        <a href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-        <a href="https://github.com/Mouradnourti" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a href="https://www.instagram.com/morad_norti/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-        <a href="https://x.com/mourad_nourti" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-x"/></svg></a>
-      </div>
-    <a class="to-top" href="#top">Back to top <svg class="icon icon--stroke" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+<section class="wrap block split">
+  <dl class="facts"><div><dt>Type</dt><dd>Multi-user web app</dd></div><div><dt>Platform</dt><dd>Web, Docker</dd></div><div><dt>Tests</dt><dd>294 tests, 96 % coverage</dd></div><div><dt>Built with</dt><dd>Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, HTMX, Alpine.js, Tailwind CSS, APScheduler, rapidfuzz, Telegram Bot API, Docker, pytest</dd></div></dl>
+  <div class="prose">
+    <h2>The problem</h2>
+    <p>Looking for an internship means checking a dozen sites every day: international job boards, remote-work feeds, Moroccan job sites, public-sector competitions, company career pages. The same offer appears three times under slightly different titles, the good ones disappear in a few days, and applications end up scattered across emails and notes.</p>
+    <h2>What I built</h2>
+    <p>Job Hunter Bot does the checking. A collector reads 20 sources on a schedule: official APIs (Arbeitnow, RemoteOK, Remotive, Himalayas, Adzuna, Jooble, France Travail), public feeds (We Work Remotely, Jobicy, Working Nomads, Real Work From Anywhere, Hacker News “Who is hiring?”), Moroccan sites (stagiaires.ma, Dreamjob.ma, MarocEmploi, Jawb.ma, Wadifa Info, two banks’ careers feeds) and employer boards on Greenhouse, Lever and Ashby. Every job is cleaned into one format, its country, city, type and language are detected, and duplicates are merged with fuzzy matching that never confuses “Intern” with “Senior”. Each user’s saved searches give every job a score out of 100; the feed shows matches first, with filters, save and hide. A daily digest goes out at the time the user picks, in their time zone, on Telegram and email, and never repeats a job. The Kanban board tracks applications with notes, dates, follow-up reminders and CSV export, and any posting can be added from its link. For this version I fixed a bug that made every page fail with “database is locked” while a collection was running.</p>
+    <h2>How it's built</h2>
+    <p>FastAPI with async SQLAlchemy 2 and Alembic, on PostgreSQL in production and SQLite on a laptop. The pages are server-rendered with Jinja and HTMX, with Alpine and SortableJS for the board, so there is no JavaScript build. Each source is one small plugin behind a shared HTTP client that respects robots.txt, throttles per host and retries with backoff; a source that refuses access is left alone for a day. APScheduler runs collection, digests and reminders inside the app, with a database lock so a second instance never sends twice. Security covers argon2 passwords, rotating refresh tokens, CSRF, a content security policy, rate limits and an SSRF guard on Add by URL. There is no scraping of sites that forbid it, and no guessing of recruiters’ contact details. 294 tests run against recorded API responses, with 96 % coverage.</p>
   </div>
-  <p class="wordmark" aria-hidden="true"><span>Mourad <span class="serif">Nourti</span></span></p>
+</section>
+
+<section class="wrap block split">
+  <h2>Main features</h2>
+  <dl class="plain">
+      <div><dt>20 job sources</dt><dd>Official APIs, public feeds, Moroccan job sites and employer career boards, one plugin each.</dd></div>
+      <div><dt>Duplicates merged</dt><dd>Exact and fuzzy matching across sources, keeping every apply link.</dd></div>
+      <div><dt>Scored for you</dt><dd>Each job gets a score out of 100 against your saved searches, title counting more.</dd></div>
+      <div><dt>Daily digest</dt><dd>The best new jobs at your chosen time, on Telegram and email, never sent twice.</dd></div>
+      <div><dt>Application board</dt><dd>Saved, applied, interview, offer, rejected, with notes, follow-ups and reminders.</dd></div>
+      <div><dt>Add by URL</dt><dd>Paste any posting link; it reads what the page publishes for machines, after checking robots.txt.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap block">
+  <h2>Screens</h2>
+  <div class="shots">
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-feed.jpg" aria-label="Enlarge: Job feed"><img src="../assets/img/job-hunter-bot-feed.jpg" alt="Job Hunter Bot: Job feed" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Job feed.</strong> 11,000+ jobs from 17 sources, your matches first</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-feed-ma.jpg" aria-label="Enlarge: Jobs in Morocco"><img src="../assets/img/job-hunter-bot-feed-ma.jpg" alt="Job Hunter Bot: Jobs in Morocco" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Jobs in Morocco.</strong> Internships from stagiaires.ma, scored against your searches</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-details.jpg" aria-label="Enlarge: Job details"><img src="../assets/img/job-hunter-bot-details.jpg" alt="Job Hunter Bot: Job details" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Job details.</strong> The full posting, its source and every link to apply</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-board.jpg" aria-label="Enlarge: Application board"><img src="../assets/img/job-hunter-bot-board.jpg" alt="Job Hunter Bot: Application board" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Application board.</strong> Saved, applied, interview, offer, rejected, by drag and drop</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-searches.jpg" aria-label="Enlarge: Saved searches"><img src="../assets/img/job-hunter-bot-searches.jpg" alt="Job Hunter Bot: Saved searches" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Saved searches.</strong> Keywords, exclusions, countries, job types and languages</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-import.jpg" aria-label="Enlarge: Add by URL"><img src="../assets/img/job-hunter-bot-import.jpg" alt="Job Hunter Bot: Add by URL" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Add by URL.</strong> Title, company and description read from a posting link</figcaption>
+    </figure>
+    <figure>
+      <button type="button" data-zoom="../assets/img/job-hunter-bot-settings.jpg" aria-label="Enlarge: Daily digest"><img src="../assets/img/job-hunter-bot-settings.jpg" alt="Job Hunter Bot: Daily digest" width="1600" height="1000" loading="lazy" decoding="async"></button>
+      <figcaption><strong>Daily digest.</strong> Time zone, sending time, Telegram and email</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap next">
+  <a href="opticloud.html"><span>Next project</span><strong>Opti Cloud</strong></a>
+  <a href="../index.html#contact"><span>Need something similar?</span><strong>Contact me</strong></a>
+</section>
+</main>
+<footer class="foot wrap">
+  <p>© <span data-year>2026</span> Mourad Nourti</p>
+  <p class="foot__links"><a href="https://github.com/Mouradnourti" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mourad-nourti-106b57246/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/morad_norti/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/mourad_nourti" target="_blank" rel="noopener">X</a></p>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/main.js?v=bfca4789" defer></script>
 </body>
 </html>
